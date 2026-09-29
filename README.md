@@ -3,7 +3,7 @@
 La página `carta.html` convierte las 15 páginas de `carta.pdf` en contenido adaptable a móvil y escritorio. `index.html` conserva la portada y enlaza a la nueva carta.
 
 - 97 productos, 6 variantes de precio y salsa adicional, cotejados con el PDF.
-- Navegación por categorías, búsqueda sin distinción de tildes o mayúsculas y estado sin resultados.
+- Navegación por categorías con indicador de la sección actual.
 - Contenido y navegación disponibles sin JavaScript; versión de impresión incluida.
 - Se conservan el logo, los enlaces de Instagram y reseñas y el PDF original.
 
