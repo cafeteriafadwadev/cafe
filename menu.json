@@ -1,0 +1,515 @@
+[
+  {
+    "id": "salado",
+    "title": "Salado",
+    "subtitle": "Sabores para acompañar tu día.",
+    "note": "Consultar disponibilidad.",
+    "items": [
+      {
+        "name": "Sopa del día",
+        "description": "Acompañada de una rebanada de pancito crujiente.",
+        "price": 1500
+      },
+      {
+        "name": "Empanada árabe",
+        "description": "Carne, cebolla y queso.",
+        "price": 3000
+      },
+      {
+        "name": "Falafel con ensalada árabe y pan pita",
+        "description": "3 croquetas de garbanzo fritas con ensalada de tomate, pepino y salsa tahini.",
+        "price": 4500
+      },
+      {
+        "name": "Hummus con galletas / pan pita",
+        "description": "Garbanzos cocidos con zumo de limón.",
+        "price": 4500
+      },
+      {
+        "name": "Falafel con hummus, ensalada árabe y pan árabe",
+        "description": "2 croquetas de garbanzo.",
+        "price": 6500
+      },
+      {
+        "name": "Shakshuka",
+        "description": "Huevos cocinados a fuego lento en una aromática salsa de tomate, pimientos, cebolla y especias. Acompañado de pan árabe.",
+        "price": 5000
+      }
+    ]
+  },
+  {
+    "id": "sandwiches",
+    "title": "Sándwiches",
+    "subtitle": "Entre panes, a tu manera.",
+    "items": [
+      {
+        "name": "Sándwich pizza",
+        "description": "Doble queso derretido, jamón, tomate y orégano.",
+        "price": 2800
+      },
+      {
+        "name": "Sándwich huevo y palta",
+        "description": "Pan molde, huevo, palta y aceite de oliva.",
+        "price": 3000
+      },
+      {
+        "name": "Sándwich pan semilla",
+        "description": "Huevo, palta y aceite de oliva.",
+        "price": 3500
+      },
+      {
+        "name": "Sándwich pasta de huevo y mayo",
+        "price": 2300
+      },
+      {
+        "name": "Sándwich jamón y palta",
+        "price": 2600
+      },
+      {
+        "name": "Sándwich solo palta",
+        "price": 2500
+      },
+      {
+        "name": "Selladito jamón y queso",
+        "price": 1800
+      },
+      {
+        "name": "Sándwich pollo y palta",
+        "price": 3800
+      },
+      {
+        "name": "Sándwich pan ciabatta",
+        "description": "Pollo, tomate, palta y mayo.",
+        "price": 4800
+      },
+      {
+        "name": "Sándwich pan molde",
+        "description": "Pan, palta, tomate, huevo y jamón.",
+        "price": 3400
+      },
+      {
+        "name": "Sándwich pollo, tomate y mayo",
+        "price": 4000
+      },
+      {
+        "name": "Sándwich árabe",
+        "description": "Doble queso y pollo con especias palestinas.",
+        "price": 4000
+      },
+      {
+        "name": "Sándwich huevo revuelto",
+        "price": 1500
+      },
+      {
+        "name": "Sándwich huevo revuelto más jamón",
+        "price": 2000
+      },
+      {
+        "name": "Sándwich huevo revuelto más jamón y queso",
+        "price": 2200
+      },
+      {
+        "name": "Sándwich huevo revuelto más queso",
+        "price": 1800
+      },
+      {
+        "name": "Sándwich pan amapola",
+        "description": "Ave y mayo.",
+        "price": 3800
+      },
+      {
+        "name": "Fadwich",
+        "description": "Pan pita, carne con especias, lechuga, tomate y salsa de tahini y yoghurt.",
+        "price": 5990
+      }
+    ]
+  },
+  {
+    "id": "fajitas",
+    "title": "Fajitas",
+    "subtitle": "Una vuelta de sabor.",
+    "extra": "Salsa adicional · $300",
+    "items": [
+      {
+        "name": "Fajita chicken",
+        "description": "Choclo, tomate, pollo y mayo.",
+        "price": 2800
+      },
+      {
+        "name": "Fajita palestina",
+        "description": "Choclo, lechuga, tomate, pollo con especias árabes y salsa árabe.",
+        "price": 3500
+      },
+      {
+        "name": "Fajita mediterránea",
+        "description": "Tomate, choclo, palta, lechuga, pollo y mayo.",
+        "price": 3200
+      },
+      {
+        "name": "Fajita vegana",
+        "description": "Choclo, champiñón, pimentón, cebolla, carne de soya con especias árabes y mayo.",
+        "price": 3400
+      },
+      {
+        "name": "Fajita de la casa",
+        "description": "Champiñón, choclo, palta, pollo y salsa golf.",
+        "price": 3000
+      },
+      {
+        "name": "Fajita Fadwa",
+        "description": "Carne con especias árabes, lechuga, tomate, pimiento y salsa de tahini y yogurt.",
+        "price": 4990
+      }
+    ]
+  },
+  {
+    "id": "dulces",
+    "title": "Dulces",
+    "subtitle": "El lado dulce de la mesa.",
+    "items": [
+      {
+        "name": "Crumble de manzana",
+        "price": 3500
+      },
+      {
+        "name": "Torta de zanahoria y nuez",
+        "price": 3500
+      },
+      {
+        "name": "Muffin de vainilla, relleno dulce de leche",
+        "price": 1800
+      },
+      {
+        "name": "Muffin de limón glaseado",
+        "price": 1800
+      },
+      {
+        "name": "Muffin marmoleado",
+        "price": 1500
+      },
+      {
+        "name": "Churro con azúcar flor",
+        "price": 500,
+        "variants": [
+          {
+            "name": "Con salsa manjar / chocolate",
+            "price": 800
+          }
+        ]
+      },
+      {
+        "name": "Waffles solo",
+        "price": 1900,
+        "variants": [
+          {
+            "name": "Salsa / fruta / crema / helado",
+            "price": 4000
+          }
+        ]
+      },
+      {
+        "name": "Porción halawa",
+        "description": "Cardamomo.",
+        "price": 590
+      },
+      {
+        "name": "Choco Dubai",
+        "price": 3300,
+        "description": "Masa filo, cacao, relleno de pasta de pistacho y chips de chocolate."
+      },
+      {
+        "name": "Choco Ceregli",
+        "price": 1600
+      },
+      {
+        "name": "Fatayer de manzana",
+        "price": 3400,
+        "description": "Masa filo y relleno de crema pastelera."
+      },
+      {
+        "name": "Smaliye",
+        "price": 3490
+      },
+      {
+        "name": "Alfajor",
+        "price": 850
+      },
+      {
+        "name": "Bomba de trufa",
+        "price": 650
+      },
+      {
+        "name": "Barquillos",
+        "price": 700,
+        "description": "Relleno maní, cacao, y avellana."
+      },
+      {
+        "name": "Panal de membrillo",
+        "price": 650
+      },
+      {
+        "name": "Halawa 375 gramos",
+        "price": 5990,
+        "description": "Chocolate o pistacho."
+      },
+      {
+        "name": "Mini pie",
+        "price": 1200,
+        "description": "Limón / maracuyá."
+      },
+      {
+        "name": "Rollo de canela",
+        "price": 1800
+      },
+      {
+        "name": "Ceregli de frambuesa",
+        "price": 2800
+      },
+      {
+        "name": "Ceregli tradicional",
+        "price": 1600
+      },
+      {
+        "name": "Galletas New York rellenas",
+        "price": 2700,
+        "description": "Chocolate / pie de limón / maracuyá / trufas al ron."
+      },
+      {
+        "name": "Greibe de dátil",
+        "price": 1150,
+        "description": "Galleta árabe a base de mantequilla rellena de dátil."
+      },
+      {
+        "name": "Croissant",
+        "price": 600
+      },
+      {
+        "name": "Dulces árabes",
+        "price": 1000,
+        "description": "Baklava y variedades."
+      },
+      {
+        "name": "Mini kuchen de miga y manzana",
+        "price": 1200
+      },
+      {
+        "name": "Cheesecake de Lotus",
+        "price": 3500,
+        "description": "Base de galletas Biscoff con un suave relleno de queso crema profundamente impregnado de notas a caramelo tostado y un sutil toque de canela."
+      },
+      {
+        "name": "Burma",
+        "price": 2800,
+        "description": "Finas hebras de masa filo con un relleno de frutos secos y bañados en almíbar."
+      }
+    ]
+  },
+  {
+    "id": "frios",
+    "title": "Fríos",
+    "subtitle": "Una pausa refrescante.",
+    "items": [
+      {
+        "name": "Affogato",
+        "price": 4390,
+        "description": "2 porciones de helado ahogadas en café."
+      },
+      {
+        "name": "Helado (1 porción)",
+        "price": 1500,
+        "description": "Chocolate, vainilla y pistacho."
+      },
+      {
+        "name": "Café helado",
+        "price": 3800,
+        "description": "Café, leche, 2 porciones de helado con salsa, crema, y galletas."
+      },
+      {
+        "name": "Frappé",
+        "price": 3000,
+        "description": "Café, leche, hielo y salsa."
+      },
+      {
+        "name": "Ice bombom",
+        "price": 3500,
+        "description": "Leche condensada, hielo, leche, café y canela."
+      },
+      {
+        "name": "Milkshake",
+        "price": 3000,
+        "description": "Oreo / frambuesa / caramelo / chocolate / manjar."
+      },
+      {
+        "name": "Milkshake pie de limón",
+        "price": 3490
+      },
+      {
+        "name": "Honey lemon",
+        "price": 2600,
+        "description": "Miel, jugo de limón, soda."
+      },
+      {
+        "name": "Ice coffe",
+        "price": 2500,
+        "description": "Café americano y hielo."
+      },
+      {
+        "name": "Ice latte",
+        "price": 3000,
+        "description": "Café, leche y hielo."
+      },
+      {
+        "name": "Capuccino ice",
+        "price": 3000,
+        "description": "Café, leche y hielo."
+      },
+      {
+        "name": "Mocaccino ice",
+        "price": 3500,
+        "description": "Café, chocolate, leche y hielo."
+      },
+      {
+        "name": "Jugos frutales",
+        "price": 2400,
+        "description": "Frutilla, piña y frambuesa."
+      }
+    ]
+  },
+  {
+    "id": "calientes",
+    "title": "Calientes",
+    "subtitle": "Para disfrutar sin prisa.",
+    "items": [
+      {
+        "name": "Espresso",
+        "price": 1900
+      },
+      {
+        "name": "Espresso doble",
+        "price": 2200
+      },
+      {
+        "name": "Café americano",
+        "price": 1900
+      },
+      {
+        "name": "Café turco",
+        "price": 2200
+      },
+      {
+        "name": "Mocaccino",
+        "price": 2700
+      },
+      {
+        "name": "Mocaccino grande",
+        "price": 3200
+      },
+      {
+        "name": "Chai latte",
+        "price": 2300
+      },
+      {
+        "name": "Chai latte grande",
+        "price": 2700
+      },
+      {
+        "name": "Tahini latte",
+        "price": 4300,
+        "description": "Salsa de sésamo, pistacho y manjar."
+      },
+      {
+        "name": "Sésamo moka",
+        "price": 4300,
+        "description": "Salsa de sésamo, pistacho y chocolate."
+      },
+      {
+        "name": "Café bombom",
+        "price": 2500,
+        "description": "Café espresso y leche condensada."
+      },
+      {
+        "name": "Latte",
+        "price": 2500
+      },
+      {
+        "name": "Latte grande",
+        "price": 3200
+      },
+      {
+        "name": "Chocolate caliente",
+        "price": 3000,
+        "variants": [
+          {
+            "name": "Con menta",
+            "price": 3500
+          }
+        ]
+      },
+      {
+        "name": "Chocolate caliente grande",
+        "price": 3500,
+        "variants": [
+          {
+            "name": "Con menta",
+            "price": 4000
+          }
+        ]
+      },
+      {
+        "name": "Té rojo con maramie",
+        "price": 2200
+      },
+      {
+        "name": "Té cortado",
+        "price": 1800
+      },
+      {
+        "name": "Té Akbar variedades",
+        "price": 1500
+      },
+      {
+        "name": "Té matcha",
+        "price": 3490,
+        "variants": [
+          {
+            "name": "Con leche",
+            "price": 3990
+          },
+          {
+            "name": "Con pistacho y leche",
+            "price": 4990
+          }
+        ]
+      },
+      {
+        "name": "Caramel tea latte",
+        "price": 3000,
+        "description": "Té de caramelo, esencia de caramelo y leche."
+      },
+      {
+        "name": "Café cortado",
+        "price": 2500
+      },
+      {
+        "name": "Café cortado grande",
+        "price": 3200
+      },
+      {
+        "name": "Capuccino",
+        "price": 2200
+      },
+      {
+        "name": "Capuccino grande",
+        "price": 3200
+      },
+      {
+        "name": "Capuccino vainilla",
+        "price": 2700
+      },
+      {
+        "name": "Capuccino vainilla grande",
+        "price": 3200
+      }
+    ]
+  }
+]

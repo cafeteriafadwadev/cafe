@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#307f80">
+  <title>Nuestra carta · Fadwa Café Cultura</title>
+  <meta name="description" content="Explora la carta de Fadwa Café Cultura: sabores árabe-palestinos, sándwiches, dulces y bebidas en Chillán.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Nuestra carta · Fadwa Café Cultura">
+  <meta property="og:description" content="Sabores árabe-palestinos, sándwiches, dulces y bebidas en el corazón de Chillán.">
+  <meta property="og:url" content="https://fadwa-cafe-cultura-carta.espacio-de-t-1401.chatgpt.site/carta.html">
+  <meta property="og:image" content="https://fadwa-cafe-cultura-carta.espacio-de-t-1401.chatgpt.site/og.png">
+  <meta property="og:image:alt" content="Fadwa Café Cultura · Nuestra carta · Sabores árabe-palestinos · Chillán">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nuestra carta · Fadwa Café Cultura">
+  <meta name="twitter:description" content="Sabores árabe-palestinos, sándwiches, dulces y bebidas en el corazón de Chillán.">
+  <meta name="twitter:image" content="https://fadwa-cafe-cultura-carta.espacio-de-t-1401.chatgpt.site/og.png">
+  <link rel="icon" href="img/logo-fadwa.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="carta.css">
+  <script src="carta.js" defer></script>
+</head>
+<body id="inicio">
+  <a href="#carta" class="skip-link">Saltar a la carta</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Fadwa Café Cultura, inicio">FADWA<span>CAFÉ CULTURA</span></a>
+    <div class="header-links"><a href="https://instagram.com/fadwacafecultura" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a class="pdf-link" href="carta.pdf" target="_blank" rel="noopener">Ver PDF <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main>
+    <div class="intro page-width">
+      <div class="intro-copy"><p class="eyebrow">SABOR, ENCUENTRO Y CULTURA</p><h1>Nuestra <em>carta.</em></h1><p>Sabores árabe-palestinos en el corazón de Chillán.<br>Encuentra algo rico y disfruta tu momento.</p></div>
+      <div class="brand-stamp"><img src="img/logo-fadwa.png" alt="Fadwa Café Cultura" width="520" height="575"></div>
+    </div>
+    <div class="menu-layout page-width" id="carta">
+      <aside class="menu-sidebar">
+        <p class="eyebrow nav-label">A TU GUSTO</p>
+        <nav class="categories" aria-label="Categorías de la carta"><!-- CATEGORY_NAV --></nav>
+        <div class="sidebar-note"><span aria-hidden="true">✦</span><p>Un café.<br>Una conversación.<br>Un momento Fadwa.</p><a href="carta.pdf" target="_blank" rel="noopener">Abrir carta original ↗</a></div>
+      </aside>
+      <div class="menu-content">
+        <div class="menu-toolbar"><p class="menu-count"><span id="result-count"><!-- ITEM_COUNT --></span> sabores por descubrir</p><form class="search-form" role="search" hidden><label class="sr-only" for="menu-search">Buscar en la carta</label><span class="search-icon" aria-hidden="true"></span><input id="menu-search" type="search" placeholder="¿Qué se te antoja?" autocomplete="off"><button type="button" id="clear-search" aria-label="Borrar búsqueda" hidden>×</button></form></div>
+        <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="menu-sections"><!-- MENU_SECTIONS --></div>
+        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">◇</span><h2>No encontramos ese sabor</h2><p>Prueba con “café”, “palta” o “chocolate”.</p><button type="button" id="show-all">Ver toda la carta</button></div>
+        <div class="menu-footnote"><span aria-hidden="true">◇</span><p>Precios expresados en pesos chilenos.<br>Consulta la disponibilidad al pedir.</p></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="page-width footer-inner"><div><p class="footer-brand">FADWA</p><p>Café Cultura · Chillán</p></div><p class="footer-message">Nos encontramos alrededor de la mesa.</p><a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></div></footer>
+</body>
+</html>
