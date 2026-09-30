@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="carta.css">
-  <script src="carta.js" defer></script>
+  <script src="/carta.js" type="module"></script>
 </head>
 <body id="inicio">
   <a href="#carta" class="skip-link">Saltar a la carta</a>
@@ -43,11 +43,12 @@
       </aside>
       <div class="menu-content">
         <p class="menu-count"><!-- ITEM_COUNT --> sabores por descubrir</p>
+        <p id="menu-status" role="status" hidden></p><button id="retry-menu" class="button secondary" hidden>Reintentar</button>
         <div id="menu-sections"><!-- MENU_SECTIONS --></div>
         <div class="menu-footnote"><span aria-hidden="true">◇</span><p>Precios expresados en pesos chilenos.<br>Consulta la disponibilidad al pedir.</p></div>
       </div>
     </div>
   </main>
-  <footer class="site-footer"><div class="page-width footer-inner"><div><p class="footer-brand">FADWA</p><p>Café Cultura · Chillán</p></div><p class="footer-message">Nos encontramos alrededor de la mesa.</p><a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></div></footer>
+  <footer class="site-footer"><div class="page-width footer-inner"><div><p class="footer-brand">FADWA</p><p>Café Cultura · Chillán</p></div><a href="/admin">Administrar carta</a><p class="footer-message">Nos encontramos alrededor de la mesa.</p><a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></div></footer>
 </body>
 </html>
