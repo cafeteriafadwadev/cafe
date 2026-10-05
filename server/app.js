@@ -1,6 +1,6 @@
 import { menuRepository } from '../db/menu-repository.js';
 import { renderNav, renderSections } from '../shared/render.js';
-import { identity, requireAdmin, requireSameOrigin } from './auth.js';
+import { handleAuth, requireAdmin, requireSameOrigin } from './auth.js';
 import { HttpError, validateItem, validateVersion } from './validation.js';
 
 const headers = { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -17,7 +17,7 @@ export function createApp({ menuTemplate, adminTemplate }) {
   return { async fetch(request, env) {
     const path = new URL(request.url).pathname;
     try {
-      if (path === '/api/session' && request.method === 'GET') return json(identity(request, env));
+      if (path === '/api/session' || path.startsWith('/api/auth/')) return await handleAuth(request, env, readJSON);
       if (path === '/admin' || path === '/admin.html') {
         if (request.method !== 'GET') throw new HttpError(405, 'Método no permitido.');
         return html(adminTemplate);
@@ -30,7 +30,7 @@ export function createApp({ menuTemplate, adminTemplate }) {
         if (path.startsWith('/api/')) throw new HttpError(404, 'Ruta no encontrada.');
         return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Página no encontrada', { status: 404 });
       }
-      if (adminMenu || itemRoute) requireAdmin(request, env);
+      if (adminMenu || itemRoute) await requireAdmin(request, env);
       const read = request.method === 'GET';
       if ((menuPage || publicMenu) && !read) throw new HttpError(405, 'Método no permitido.');
       if (!read) requireSameOrigin(request);

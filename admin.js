@@ -5,6 +5,7 @@ let editing = null;
 let deleting = null;
 let busy = false;
 let loaded = false;
+let setupMode = false;
 const form = $('#item-form');
 const status = $('#status');
 
@@ -13,10 +14,45 @@ async function api(path, options = {}) {
     headers: { 'Content-Type': 'application/json', ...options.headers } });
   let body;
   try { body = await response.json(); } catch { throw new Error('No pudimos leer la respuesta. Recarga la lista para comprobar los cambios.'); }
-  if (!response.ok) throw new Error(body.error || 'No se pudo completar la operación.');
+  if (!response.ok) {
+    if (response.status === 401 && (path.startsWith('/api/admin/') || path === '/api/auth/password')) showSignedOut();
+    throw new Error(body.error || 'No se pudo completar la operación.');
+  }
   return body;
 }
 function notify(message) { status.textContent = message; }
+function showSignedOut() {
+  categories = [];
+  loaded = false;
+  $('#products').replaceChildren();
+  $('#management').hidden = true;
+  $('#new-item').hidden = true;
+  $('#sign-out').hidden = true;
+  $('#change-password').hidden = true;
+  $('#login').hidden = false;
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  $('#password-form').reset();
+  notify('Inicia sesión con tu usuario y contraseña.');
+}
+function configureLogin(session) {
+  setupMode = Boolean(session.needsSetup);
+  $('#auth-title').textContent = setupMode ? 'Crear cuenta administradora' : 'Acceso de administrador';
+  $('#auth-description').textContent = setupMode
+    ? (session.setupAvailable ? 'Crea tu usuario y contraseña para comenzar a administrar la carta.' : 'La configuración inicial debe habilitarse en el servidor antes de crear tu cuenta.')
+    : 'Ingresa tu usuario y contraseña para gestionar la carta.';
+  $('#auth-form').hidden = setupMode && !session.setupAvailable;
+  $('#auth-submit').textContent = setupMode ? 'Crear cuenta y entrar' : 'Iniciar sesión';
+  $('#auth-password').autocomplete = setupMode ? 'new-password' : 'current-password';
+  $('#auth-password').minLength = setupMode ? 12 : 1;
+  $('#confirm-password-field').hidden = !setupMode;
+  $('#auth-confirm').disabled = !setupMode;
+  $('#auth-confirm').required = setupMode;
+  $('#password-help').hidden = !setupMode;
+  const tokenRequired = setupMode && session.setupRequiresToken;
+  $('#setup-token-field').hidden = !tokenRequired;
+  $('#setup-token').disabled = !tokenRequired;
+  $('#setup-token').required = tokenRequired;
+}
 function allItems() { return categories.flatMap(category => category.items); }
 function render() {
   const filter = $('#category-filter').value;
@@ -35,14 +71,14 @@ async function load() {
   notify('Cargando productos…');
   try {
     const session = await api('/api/session');
+    configureLogin(session);
     $('#sign-out').hidden = !session.signedIn;
+    $('#change-password').hidden = !session.signedIn;
     $('#login').hidden = session.signedIn;
     if (!session.admin) {
-      loaded = false;
-      $('#management').hidden = true;
-      $('#new-item').hidden = true;
+      showSignedOut();
       $('#retry').hidden = true;
-      notify(session.signedIn ? 'Tu cuenta no tiene permisos de administrador. Inicia sesión con la cuenta autorizada.' : 'Inicia sesión para continuar.');
+      notify(session.needsSetup ? 'Configura tu cuenta administradora para comenzar.' : 'Inicia sesión para continuar.');
       return;
     }
     ({ categories } = await api('/api/admin/menu'));
@@ -51,7 +87,7 @@ async function load() {
     $('#management').hidden = false;
     $('#new-item').hidden = false;
     $('#retry').hidden = true;
-    notify('Carta actualizada.');
+    notify(`Sesión iniciada como ${session.username}. Carta actualizada.`);
   } catch (error) {
     notify(error.message || 'No se pudo conectar. Inténtalo nuevamente.');
     $('#retry').hidden = false;
@@ -159,4 +195,97 @@ $('#confirm-delete').addEventListener('click', async () => {
 $('#category-filter').addEventListener('change', render);
 $('#reload').addEventListener('click', load);
 $('#retry').addEventListener('click', load);
+
+$('#auth-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  const authForm = event.currentTarget;
+  const password = authForm.elements.password.value;
+  $('#auth-error').hidden = true;
+  if (setupMode && password !== authForm.elements.confirmPassword.value) {
+    $('#auth-error').textContent = 'Las contraseñas no coinciden.';
+    $('#auth-error').hidden = false;
+    return;
+  }
+  busy = true;
+  $('#auth-fields').disabled = true;
+  $('#auth-submit').textContent = setupMode ? 'Creando cuenta…' : 'Ingresando…';
+  let succeeded = false;
+  try {
+    await api(setupMode ? '/api/auth/setup' : '/api/auth/login', { method: 'POST', body: JSON.stringify({
+      username: authForm.elements.username.value.trim(), password,
+      ...(setupMode ? { setupToken: authForm.elements.setupToken.value } : {}),
+    }) });
+    authForm.reset();
+    succeeded = true;
+  } catch (error) {
+    $('#auth-error').textContent = error.message || 'No se pudo conectar. Inténtalo nuevamente.';
+    $('#auth-error').hidden = false;
+  } finally {
+    busy = false;
+    $('#auth-fields').disabled = false;
+    $('#auth-submit').textContent = setupMode ? 'Crear cuenta y entrar' : 'Iniciar sesión';
+  }
+  if (succeeded) { await load(); $('#new-item').focus(); }
+});
+$('#sign-out').addEventListener('click', async () => {
+  if (busy) return;
+  busy = true;
+  $('#sign-out').disabled = true;
+  try {
+    await api('/api/auth/logout', { method: 'POST', body: '{}' });
+    showSignedOut();
+    $('#auth-form').reset();
+    $('#auth-error').hidden = true;
+    notify('Sesión cerrada.');
+    $('#auth-username').focus();
+  } catch (error) { notify(error.message || 'No se pudo cerrar la sesión. Inténtalo nuevamente.'); }
+  finally { busy = false; $('#sign-out').disabled = false; }
+});
+$('#change-password').addEventListener('click', () => {
+  if (busy) return;
+  $('#password-form').reset();
+  $('#password-error').hidden = true;
+  $('#password-dialog').showModal();
+  $('#current-password').focus();
+});
+$('#cancel-password').addEventListener('click', () => {
+  if (!busy) { $('#password-dialog').close(); $('#password-form').reset(); }
+});
+$('#password-dialog').addEventListener('cancel', event => {
+  if (busy) event.preventDefault(); else $('#password-form').reset();
+});
+$('#password-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  const passwordForm = event.currentTarget;
+  $('#password-error').hidden = true;
+  if (passwordForm.elements.newPassword.value !== passwordForm.elements.confirmPassword.value) {
+    $('#password-error').textContent = 'Las contraseñas nuevas no coinciden.';
+    $('#password-error').hidden = false;
+    return;
+  }
+  busy = true;
+  $('#password-fields').disabled = true;
+  $('#save-password').disabled = true;
+  $('#save-password').textContent = 'Guardando…';
+  try {
+    await api('/api/auth/password', { method: 'POST', body: JSON.stringify({
+      currentPassword: passwordForm.elements.currentPassword.value, newPassword: passwordForm.elements.newPassword.value,
+    }) });
+    showSignedOut();
+    notify('Contraseña actualizada. Inicia sesión con tu nueva contraseña.');
+    $('#auth-password').focus();
+  } catch (error) {
+    if ($('#password-dialog').open) {
+      $('#password-error').textContent = error.message || 'No se pudo cambiar la contraseña.';
+      $('#password-error').hidden = false;
+    } else notify(error.message);
+  } finally {
+    busy = false;
+    $('#password-fields').disabled = false;
+    $('#save-password').disabled = false;
+    $('#save-password').textContent = 'Guardar contraseña';
+  }
+});
 load();

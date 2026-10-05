@@ -6,16 +6,29 @@
   <title>Administrar carta · Fadwa Café Cultura</title>
   <link rel="icon" href="/img/logo-fadwa.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/carta.css"><script src="/admin.js" type="module"></script>
 </head>
 <body>
   <a href="#administracion" class="skip-link">Saltar a la administración</a>
-  <header class="site-header"><a class="wordmark" href="/index.html">FADWA<span>CAFÉ CULTURA</span></a><div class="header-links"><a href="/carta.html">Ver carta ↗</a><a id="sign-out" href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top" hidden>Cerrar sesión</a></div></header>
+  <header class="site-header"><a class="wordmark" href="/index.html">FADWA<span>CAFÉ CULTURA</span></a><div class="header-links"><a href="/carta.html">Ver carta ↗</a><button class="text-button" id="change-password" hidden>Cambiar contraseña</button><button class="text-button" id="sign-out" hidden>Cerrar sesión</button></div></header>
   <main class="page-width admin-main" id="administracion">
     <div class="admin-heading"><div><p class="eyebrow">FADWA · ADMINISTRACIÓN</p><h1>Tu <em>carta.</em></h1><p>Los cambios guardados se reflejan en la carta para todos tus visitantes.</p></div><button class="button" id="new-item" hidden>+ Agregar producto</button></div>
     <p id="status" role="status" aria-live="polite">Comprobando acceso…</p>
-    <div id="login" class="admin-panel" hidden><h2>Acceso de administrador</h2><p>Inicia sesión con la cuenta autorizada para gestionar los productos de Fadwa.</p><a class="button" href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">Iniciar sesión con ChatGPT</a></div>
+    <div id="login" class="admin-panel" hidden>
+      <h2 id="auth-title">Acceso de administrador</h2><p id="auth-description">Ingresa tu usuario y contraseña para gestionar la carta.</p>
+      <form id="auth-form" class="credentials-form">
+        <fieldset id="auth-fields">
+          <label for="auth-username">Usuario</label><input id="auth-username" name="username" required minlength="3" maxlength="100" pattern="[a-zA-Z0-9._@\-]{3,100}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-help"><p id="username-help" class="field-help">Puedes usar letras, números, puntos, guiones y @.</p>
+          <label for="auth-password">Contraseña</label><input id="auth-password" name="password" type="password" required maxlength="72" autocomplete="current-password">
+          <div id="confirm-password-field" hidden><label for="auth-confirm">Repetir contraseña</label><input id="auth-confirm" name="confirmPassword" type="password" maxlength="72" autocomplete="new-password" disabled></div>
+          <div id="setup-token-field" hidden><label for="setup-token">Clave de configuración inicial</label><input id="setup-token" name="setupToken" type="password" autocomplete="off" disabled></div>
+          <p id="password-help" class="field-help" hidden>Elige una contraseña de al menos 12 caracteres.</p>
+          <button id="auth-submit" class="button" type="submit">Iniciar sesión</button>
+        </fieldset>
+        <p id="auth-error" role="alert" hidden></p>
+      </form>
+    </div>
     <button id="retry" class="button secondary" hidden>Recargar lista</button>
     <section id="management" hidden aria-label="Productos de la carta">
       <div class="admin-toolbar"><label for="category-filter">Categoría <select id="category-filter"><option value="">Todas las categorías</option></select></label><p id="product-count"></p><button class="button secondary" id="reload">Actualizar lista</button></div>
@@ -23,6 +36,14 @@
     </section>
     <noscript><p>Activa JavaScript para administrar los productos. Puedes consultar la <a href="/carta.html">carta</a> sin JavaScript.</p></noscript>
   </main>
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <form id="password-form" class="credentials-form"><h2 id="password-title">Cambiar contraseña</h2><p class="field-help">Al guardar se cerrarán todas tus sesiones. Vuelve a ingresar con tu nueva contraseña.</p>
+      <fieldset id="password-fields"><label for="current-password">Contraseña actual</label><input id="current-password" name="currentPassword" type="password" required maxlength="72" autocomplete="current-password">
+        <label for="new-password">Nueva contraseña</label><input id="new-password" name="newPassword" type="password" required minlength="12" maxlength="72" autocomplete="new-password">
+        <label for="new-password-confirm">Repetir nueva contraseña</label><input id="new-password-confirm" name="confirmPassword" type="password" required minlength="12" maxlength="72" autocomplete="new-password">
+      </fieldset><p id="password-error" role="alert" hidden></p><div class="dialog-actions"><button id="cancel-password" class="button secondary" type="button">Cancelar</button><button id="save-password" class="button" type="submit">Guardar contraseña</button></div>
+    </form>
+  </dialog>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="item-form">
       <div class="dialog-heading"><h2 id="editor-title">Agregar producto</h2><button type="button" class="icon-button" id="close-editor" aria-label="Cerrar formulario">×</button></div>

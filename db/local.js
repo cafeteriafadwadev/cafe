@@ -1,4 +1,4 @@
-// Development/test adapter only. This module is never imported by the Worker.
+// SQLite adapter for local development, tests, and Railway persistent volumes.
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync } from 'node:fs';
 export function openLocalDatabase(filename, migrations = new URL('../drizzle/', import.meta.url)) {
