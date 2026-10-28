@@ -43,6 +43,13 @@
       "when": 1791335642309,
       "tag": "0005_sandwiches_extra_texto_3",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1793218234630,
+      "tag": "0006_categoria_para_llevar",
+      "breakpoints": true
     }
   ]
 }

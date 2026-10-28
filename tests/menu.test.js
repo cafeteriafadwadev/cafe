@@ -82,6 +82,17 @@ test('rejects unauthorized access, cross-origin writes and invalid input', async
   } finally { f.close(); }
 });
 
+test('Para Llevar is offered to admins and stays off the menu until it has products', async () => {
+  const f = await fixture();
+  try {
+    const { categories } = await (await f.request('/api/admin/menu')).json();
+    assert.deepEqual(categories.map(c => c.id), [...original.map(c => c.id), 'para-llevar']);
+    assert.ok(!(await (await f.request('/carta.html')).text()).includes('Para Llevar'));
+    assert.equal((await f.request('/api/admin/menu', 'POST', { ...sample, categoryId: 'para-llevar' })).status, 201);
+    assert.match(await (await f.request('/carta.html')).text(), /id="heading-para-llevar">Para Llevar<\/h2><p class="section-subtitle">Tus favoritos, listos para el camino\.<\/p>/);
+  } finally { f.close(); }
+});
+
 test('empty database menu remains empty after deleting every item and reseeding', async () => {
   const f = await fixture();
   try {
