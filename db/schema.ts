@@ -8,6 +8,7 @@ export const categories = sqliteTable('menu_categories', {
   note: text('note').notNull().default(''),
   extra: text('extra').notNull().default(''),
   position: integer('position').notNull(),
+  menu: text('menu').notNull().default('carta'),
 });
 
 export const items = sqliteTable('menu_items', {

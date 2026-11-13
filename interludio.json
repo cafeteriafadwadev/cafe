@@ -1,0 +1,98 @@
+[
+  {
+    "id": "interludio-salado",
+    "title": "Salado",
+    "subtitle": "Para acompañar la pausa.",
+    "items": [
+      { "name": "Sándwich pizza", "description": "Pan molde, doble queso, tomate y orégano.", "price": 2800 },
+      { "name": "Selladito", "description": "Pan molde, queso y jamón.", "price": 1800 },
+      { "name": "Sándwich árabe", "description": "Pan semilla, pollo, especias palestinas y doble queso.", "price": 4000 },
+      { "name": "Sándwich Avocado", "description": "Pan semilla, huevo, palta y aceite de oliva.", "price": 3500 },
+      { "name": "Fadwich", "description": "Pan pita, carne con especias, lechuga, tomate y salsa de tahini y yogurt.", "price": 5990 },
+      { "name": "Fajita Fadwa", "description": "Carne con especias árabes, lechuga, tomate, pimiento y salsa de tahini y yogurt.", "price": 5500 }
+    ]
+  },
+  {
+    "id": "interludio-cafe",
+    "title": "Café",
+    "subtitle": "Tradición en cada taza.",
+    "items": [
+      { "name": "Café palestino de Belén", "price": 3000 },
+      { "name": "Café turco", "price": 2200 },
+      { "name": "Capuchino Irish Cream", "description": "Ice o frappé.", "price": 3500 },
+      { "name": "Capuchino Vainilla", "description": "Ice o frappé.", "price": 3500 }
+    ]
+  },
+  {
+    "id": "interludio-bebidas",
+    "title": "Bebidas",
+    "subtitle": "Una pausa refrescante.",
+    "items": [
+      { "name": "Coca Cola / Sprite", "description": "Zero o normal.", "price": 1350 },
+      { "name": "Jugo en botella", "description": "Durazno o naranja.", "price": 1200 },
+      { "name": "Jugo natural de frutilla", "price": 3000 },
+      { "name": "Smoothie de frutilla", "price": 3300 },
+      { "name": "Milkshake de vainilla", "description": "Salsa de chocolate, vainilla, caramelo o manjar.", "price": 3990 },
+      { "name": "Té helado árabe", "description": "Té rojo con maramiyye (salvia).", "price": 3200, "variants": [{ "name": "Endulzado con miel", "price": 3700 }] },
+      { "name": "Té helado de variedades", "price": 3000, "variants": [{ "name": "Endulzado con miel", "price": 3500 }] }
+    ]
+  },
+  {
+    "id": "interludio-dulces",
+    "title": "Bocados dulces",
+    "subtitle": "El lado dulce del interludio.",
+    "items": [
+      { "name": "Crumble de manzana", "price": 3500 },
+      { "name": "Torta de zanahoria y nuez", "price": 3500 },
+      { "name": "Muffin de limón glaseado", "price": 1800 },
+      { "name": "Muffin marmoleado", "price": 1500 },
+      { "name": "Waffle", "description": "Solo.", "price": 1900, "variants": [{ "name": "Con salsa", "price": 2200 }, { "name": "Con helado, crema y topping", "price": 4000 }] },
+      { "name": "Porción halawa", "description": "Cardamomo, pistacho o chocolate.", "price": 850 },
+      { "name": "Choco Dubai", "description": "Masa filo, cacao, pasta de pistacho y chips de chocolate.", "price": 3300 },
+      { "name": "Choco Ceregli", "description": "Masa filo de cacao, nueces y chocolate amargo.", "price": 1600 },
+      { "name": "Fatayer de manzana", "description": "Masa filo, manzana, nueces y pasas.", "price": 3400 },
+      { "name": "Smaliye", "description": "Hilos de masa crujiente, crema árabe y pistachos.", "price": 3490 },
+      { "name": "Alfajor", "price": 850 },
+      { "name": "Bomba de trufa", "price": 650 },
+      { "name": "Mini pie de limón", "price": 1200 },
+      { "name": "Rollo de canela", "price": 1800 },
+      { "name": "Ceregli de frambuesa", "description": "Masa filo rellena de frambuesa y almíbar.", "price": 2800 },
+      { "name": "Ceregli tradicional", "description": "Masa filo, nueces y almendras.", "price": 1600 },
+      { "name": "Galletas New York rellenas", "description": "Chocolate, pie de limón, maracuyá o trufas al ron.", "price": 2700 },
+      { "name": "Greibe de dátil", "description": "Galleta árabe de mantequilla rellena de dátil.", "price": 1200 },
+      { "name": "Dulces árabes", "description": "Baklava y variedades.", "price": 1000 },
+      { "name": "Mini kuchen de miga y manzana", "price": 1200 },
+      { "name": "Burma", "description": "Hebras de masa filo con frutos secos y almíbar.", "price": 2800 },
+      { "name": "Mini Berlín de chocolate y avellana", "price": 800 },
+      { "name": "Tiramisú", "price": 4000 },
+      { "name": "Gomita de Narnia", "description": "Gomitas de sabores frutales.", "price": 300 }
+    ]
+  },
+  {
+    "id": "interludio-helados",
+    "title": "Helados",
+    "subtitle": "Cremosos, por porción.",
+    "items": [
+      { "name": "Selección de helados cremosos", "description": "Vainilla, chocolate o nuez. Precio por porción.", "price": 1890 },
+      { "name": "Adicional: salsa, crema o galletas", "price": 300 },
+      { "name": "Adicional: reducción de granada", "description": "Bañados en reducción artesanal de jugo de granada pura: contraste agridulce intenso y notas frutales.", "price": 450 }
+    ]
+  },
+  {
+    "id": "interludio-despensa",
+    "title": "Despensa Fadwa",
+    "subtitle": "Sabores de Palestina para llevar a casa.",
+    "items": [
+      { "name": "Aceitunas trilladas", "description": "Estilo palestino, 310 g.", "price": 5200 },
+      { "name": "Makdus", "description": "Berenjena árabe en aceite de oliva y nueces, 650 g.", "price": 8490 },
+      { "name": "Hojas de parra", "description": "12 hojas de parra rellenas de arroz y carne condimentada.", "price": 6590 },
+      { "name": "Bolsa de sumac", "description": "Especia de sabor cítrico, ideal para ensaladas, carnes y aderezos.", "price": 1200 },
+      { "name": "Aliños Chicken y Meat", "price": 3390 },
+      { "name": "Zatar", "description": "Mezcla de hierbas, sésamo y sumac. Delicioso con aceite de oliva para untar el pan.", "price": 5790 },
+      { "name": "Halawa (375 g)", "description": "Dulce tradicional árabe elaborado con pasta de sésamo (tahini). Sabores: avellana, cardamomo, pistacho y chocolate.", "price": 6300 },
+      { "name": "Caja de dulces árabes surtidos", "description": "10 dulces tradicionales.", "price": 10000 },
+      { "name": "Caja gomitas de Narnia Cherry Berry", "description": "250 g.", "price": 4800 },
+      { "name": "Caja gomitas de Narnia Granada Pistacho", "description": "350 g.", "price": 7800 }
+    ]
+  }
+]

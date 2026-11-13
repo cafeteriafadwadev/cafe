@@ -1,5 +1,5 @@
-import { menuRepository } from '../db/menu-repository.js';
-import { renderNav, renderSections } from '../shared/render.js';
+import { MENUS, menuRepository } from '../db/menu-repository.js';
+import { renderInterludioNav, renderInterludioSections, renderNav, renderSections } from '../shared/render.js';
 import { handleAuth, requireAdmin, requireSameOrigin } from './auth.js';
 import { HttpError, validateItem, validateVersion } from './validation.js';
 
@@ -13,16 +13,26 @@ async function readJSON(request) {
   try { return JSON.parse(body); } catch { throw new HttpError(400, 'El formulario no contiene JSON válido.'); }
 }
 
-export function createApp({ menuTemplate, adminTemplate }) {
+const pages = new Map([['/carta', 'carta'], ['/carta.html', 'carta'], ['/interludio', 'interludio'], ['/interludio.html', 'interludio']]);
+
+export function createApp({ menuTemplate, interludioTemplate, adminTemplate }) {
+  const views = {
+    carta: { template: menuTemplate, nav: renderNav, sections: renderSections, href: '/carta.html' },
+    interludio: { template: interludioTemplate, nav: renderInterludioNav, sections: renderInterludioSections, href: '/interludio.html' },
+  };
+  const renderPage = (view, menu) => view.template.replace('<!-- CATEGORY_NAV -->', view.nav(menu))
+    .replace('<!-- MENU_SECTIONS -->', menu.length ? view.sections(menu) : '<p>Pronto tendremos nuevos sabores para ti.</p>')
+    .replaceAll('<!-- ITEM_COUNT -->', String(menu.reduce((n, c) => n + c.items.length, 0)));
   return { async fetch(request, env) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
     try {
       if (path === '/api/session' || path.startsWith('/api/auth/')) return await handleAuth(request, env, readJSON);
       if (path === '/admin' || path === '/admin.html') {
         if (request.method !== 'GET') throw new HttpError(405, 'Método no permitido.');
         return html(adminTemplate);
       }
-      const menuPage = path === '/carta' || path === '/carta.html';
+      const menuPage = pages.get(path);
       const publicMenu = path === '/api/menu';
       const adminMenu = path === '/api/admin/menu';
       const itemRoute = path.match(/^\/api\/admin\/menu\/([a-zA-Z0-9-]{1,100})$/);
@@ -34,15 +44,13 @@ export function createApp({ menuTemplate, adminTemplate }) {
       const read = request.method === 'GET';
       if ((menuPage || publicMenu) && !read) throw new HttpError(405, 'Método no permitido.');
       if (!read) requireSameOrigin(request);
+      const menuName = menuPage || (publicMenu ? url.searchParams.get('menu') ?? 'carta' : null);
+      if (publicMenu && !MENUS.includes(menuName)) throw new HttpError(404, 'Menú no encontrado.');
       const repo = menuRepository(env.DB);
       await repo.seed();
-      if (menuPage) {
-        const menu = (await repo.list()).filter(category => category.items.length);
-        return html(menuTemplate.replace('<!-- CATEGORY_NAV -->', renderNav(menu))
-          .replace('<!-- MENU_SECTIONS -->', menu.length ? renderSections(menu) : '<p>Pronto tendremos nuevos sabores para ti.</p>')
-          .replaceAll('<!-- ITEM_COUNT -->', String(menu.reduce((n, c) => n + c.items.length, 0))));
-      }
-      if (read && (publicMenu || adminMenu)) return json({ categories: await repo.list(adminMenu) });
+      if (menuPage) return html(renderPage(views[menuPage], (await repo.list(false, menuPage)).filter(category => category.items.length)));
+      if (read && publicMenu) return json({ categories: await repo.list(false, menuName) });
+      if (read && adminMenu) return json({ categories: await repo.list(true) });
       if (adminMenu && request.method === 'POST') {
         const item = validateItem(await readJSON(request));
         if (!await repo.categoryExists(item.categoryId)) throw new HttpError(400, 'La categoría no existe.');
@@ -67,9 +75,10 @@ export function createApp({ menuTemplate, adminTemplate }) {
       const status = error instanceof HttpError ? error.status : 503;
       if (!(error instanceof HttpError)) console.error('Menu request failed', error);
       const message = error instanceof HttpError ? error.message : 'No pudimos acceder a la carta. Inténtalo nuevamente en unos momentos.';
-      if (path === '/carta' || path === '/carta.html') {
-        return html(menuTemplate.replace('<!-- CATEGORY_NAV -->', '').replaceAll('<!-- ITEM_COUNT -->', '')
-          .replace('<!-- MENU_SECTIONS -->', `<p role="alert">${message}</p><p><a href="/carta.html">Reintentar</a></p>`), status);
+      if (pages.has(path)) {
+        const view = views[pages.get(path)];
+        return html(view.template.replace('<!-- CATEGORY_NAV -->', '').replaceAll('<!-- ITEM_COUNT -->', '')
+          .replace('<!-- MENU_SECTIONS -->', `<p role="alert">${message}</p><p><a href="${view.href}">Reintentar</a></p>`), status);
       }
       return json({ error: message }, status);
     }
