@@ -31,7 +31,7 @@ npm test
 npm run build
 ```
 
-Las pruebas verifican migración de los 97 productos de la carta y los 54 del Interludio (incluida la actualización de una base existente), persistencia al reabrir SQLite, CRUD, productos inactivos, validación, autorización, protección contra solicitudes de otro origen, escape de HTML y conflictos entre sesiones. También cubren creación inicial protegida, inicio y cierre de sesión, expiración, cambios de contraseña, revocación de sesiones, límites de intentos y configuraciones simultáneas.
+Las pruebas verifican migración de los 97 productos de la carta y los 83 del Interludio (incluida la actualización de una base existente y la revisión de un Interludio ya cargado), persistencia al reabrir SQLite, CRUD, productos inactivos, validación, autorización, protección contra solicitudes de otro origen, escape de HTML y conflictos entre sesiones. También cubren creación inicial protegida, inicio y cierre de sesión, expiración, cambios de contraseña, revocación de sesiones, límites de intentos y configuraciones simultáneas.
 
 ## Separación de responsabilidades
 
@@ -71,6 +71,8 @@ Para la primera configuración en un servidor publicado, establece `ADMIN_SETUP_
 La política de acceso del alojamiento Sites es independiente del inicio de sesión de la aplicación. Si el alojamiento sigue privado, puede pedir acceso a ChatGPT antes de llegar al sitio; cambiar esa política requiere una acción de publicación/acceso separada. Los cambios de este proyecto todavía deben publicarse para estar disponibles online.
 
 Después de cambiar `db/schema.ts`, ejecuta `npm run db:generate` y revisa la nueva migración. No modifiques migraciones ya publicadas. Las publicaciones posteriores conservan los datos y no reimportan productos eliminados.
+
+Para reemplazar un menú ya cargado (por ejemplo, con una carta nueva en PDF), edita su JSON y cambia el id de su revisión en `REVISIONS` (`db/menu-repository.js`) por uno nuevo: `interludio-menu-v3`, etc. Se aplica una sola vez: los productos cargados desde el JSON toman su contenido, se eliminan los que ya no aparecen y se conservan los creados desde `/admin`.
 
 El PDF sigue disponible como documento original: no se regenera al editar productos. Los datos actualizados se consultan en la carta web.
 
