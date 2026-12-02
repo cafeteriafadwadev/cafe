@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mis puntos · Club Fadwa</title>
+    <meta name="description" content="Club Fadwa: suma puntos en cada visita a Cafetería Fadwa, Chillán." />
+    <meta name="theme-color" content="#4FACAD" />
+    <link rel="icon" type="image/png" href="/img/logo-fadwa.png" />
+    <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script type="module" src="/js/portal.js"></script>
+  </head>
+  <body class="tema-sitio">
+    <header class="cabecera-portal">
+      <img class="logo" src="/img/logo-fadwa.png" alt="Cafetería Fadwa — Café Cultura" width="520" height="575" />
+      <p class="tagline">Club Fadwa: suma puntos en cada visita y canjéalos por sabores árabes y café de especialidad.</p>
+      <button id="btn-salir" class="salir" hidden>Cerrar sesión</button>
+    </header>
+
+    <main class="contenedor">
+      <section id="vista-ingreso" hidden>
+        <div class="tarjeta">
+          <h1>Club Fadwa</h1>
+          <p class="suave">Ingresa con tu RUT y tu PIN de 4 dígitos.</p>
+          <form id="form-ingreso" novalidate>
+            <div class="campo">
+              <label for="ingreso-rut">RUT</label>
+              <input id="ingreso-rut" name="rut" autocomplete="username" placeholder="12.345.678-5" required />
+            </div>
+            <div class="campo">
+              <label for="ingreso-pin">PIN</label>
+              <input id="ingreso-pin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" required />
+            </div>
+            <p class="error-form" role="alert"></p>
+            <button type="submit" class="bloque">Entrar</button>
+          </form>
+          <p class="pequeno suave">¿Primera vez? <button type="button" class="texto" id="ir-registro">Crea tu cuenta y gana 10 pts</button></p>
+          <p class="pequeno suave">¿Olvidaste tu PIN? Pide que lo cambien en caja.</p>
+        </div>
+      </section>
+
+      <section id="vista-registro" hidden>
+        <div class="tarjeta">
+          <h1>Únete al Club Fadwa</h1>
+          <p class="suave">Ganas 10 puntos por cada $1.000 y 10 puntos de bienvenida.</p>
+          <form id="form-registro" novalidate>
+            <div class="campo">
+              <label for="reg-rut">RUT</label>
+              <input id="reg-rut" name="rut" autocomplete="username" placeholder="12.345.678-5" required />
+            </div>
+            <div class="campo">
+              <label for="reg-nombre">Nombre</label>
+              <input id="reg-nombre" name="nombre" autocomplete="name" maxlength="100" required />
+            </div>
+            <div class="campo">
+              <label for="reg-nacimiento">Fecha de nacimiento</label>
+              <input id="reg-nacimiento" name="fechaNacimiento" type="date" autocomplete="bday" />
+              <p class="ayuda">Opcional. Te regalamos 200 pts en tu mes de cumpleaños.</p>
+            </div>
+            <div class="campo">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" autocomplete="email" maxlength="254" />
+            </div>
+            <div class="campo">
+              <label for="reg-telefono">Teléfono</label>
+              <input id="reg-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" />
+            </div>
+            <div class="campo">
+              <label for="reg-pin">Crea un PIN de 4 dígitos</label>
+              <input id="reg-pin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required />
+            </div>
+            <div class="campo">
+              <label for="reg-pin2">Repite el PIN</label>
+              <input id="reg-pin2" name="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required />
+            </div>
+            <p class="error-form" role="alert"></p>
+            <button type="submit" class="bloque">Crear cuenta</button>
+          </form>
+          <p class="pequeno suave">¿Ya tienes cuenta? <button type="button" class="texto" id="ir-ingreso">Ingresa aquí</button></p>
+        </div>
+      </section>
+
+      <section id="vista-panel" class="pila" hidden></section>
+    </main>
+
+    <footer class="pie">
+      <div class="divisor-grano" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" fill="#C9A45C" opacity=".9" /><path d="M12 2 q5 5 0 10 q-5 5 0 10" stroke="#3E9698" stroke-width="1.6" fill="none" /></svg>
+      </div>
+      <p><a href="https://cafeteriafadwa.com/carta.html">Ver la carta</a></p>
+      <p>© Cafetería Fadwa · Chillán</p>
+    </footer>
+  </body>
+</html>
