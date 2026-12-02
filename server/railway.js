@@ -10,6 +10,7 @@ await mkdir(dataDirectory, { recursive: true });
 const db = openLocalDatabase(resolve(dataDirectory, 'menu.sqlite'));
 const app = createApp({
   menuTemplate: await readFile(resolve(root, 'scripts/menu-template.html'), 'utf8'),
+  interludioTemplate: await readFile(resolve(root, 'scripts/interludio-template.html'), 'utf8'),
   adminTemplate: await readFile(resolve(root, 'admin.html'), 'utf8'),
 });
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
@@ -17,7 +18,7 @@ const assets = { async fetch(request) {
   const path = decodeURIComponent(new URL(request.url).pathname);
   let file;
   if (path === '/' || path === '/index.html') file = 'index.html';
-  else if (['/carta.css', '/carta.js', '/admin.js', '/shared/render.js'].includes(path)) file = path.slice(1);
+  else if (['/carta.css', '/carta.js', '/interludio.css', '/interludio.js', '/admin.js', '/shared/render.js'].includes(path)) file = path.slice(1);
   else if (/^\/img\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes('..')) file = path.slice(1);
   else if (/^\/[a-zA-Z0-9_.-]+$/.test(path)) file = `public${path}`;
   if (!file || !['GET', 'HEAD'].includes(request.method)) return new Response('No encontrado', { status: 404 });

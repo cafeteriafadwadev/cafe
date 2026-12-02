@@ -1,0 +1,135 @@
+[
+  {
+    "id": "interludio-salado",
+    "title": "Salado",
+    "subtitle": "Para acompañar la pausa.",
+    "items": [
+      { "name": "Sándwich pizza", "description": "Pan molde, doble queso, tomate y orégano.", "price": 2800 },
+      { "name": "Selladito", "description": "Pan molde, queso y jamón.", "price": 1800 },
+      { "name": "Sándwich árabe", "description": "Pan semilla, pollo, especias palestinas y doble queso.", "price": 4000 },
+      { "name": "Sándwich Avocado", "description": "Pan semilla, huevo, palta y aceite de oliva.", "price": 3500 },
+      { "name": "Fadwich", "description": "Pan pita, carne con especias, lechuga, tomate y salsa de tahini y yogurt.", "price": 5990 },
+      { "name": "Fajita Fadwa", "description": "Carne con especias árabes, lechuga, tomate, pimiento y salsa de tahini y yogurt.", "price": 5500 },
+      { "name": "Fajita palestina", "description": "Choclo, lechuga, tomate, pollo con especias árabes y salsa árabe.", "price": 3990 }
+    ]
+  },
+  {
+    "id": "interludio-cafe",
+    "title": "Café",
+    "subtitle": "Tradición en cada taza.",
+    "note": "Precios en tamaño normal; el tamaño grande se indica en cada producto.",
+    "items": [
+      { "name": "Café palestino de Belén", "price": 3000 },
+      { "name": "Café turco", "price": 2200 },
+      { "name": "Espresso", "price": 1900 },
+      { "name": "Café americano", "price": 1900 },
+      { "name": "Café cortado", "price": 2500, "variants": [{ "name": "Grande", "price": 3200 }] },
+      { "name": "Capuchino con esencia", "description": "Vainilla, Irish Cream, avellana, caramelo, canela o menta.", "price": 2700, "variants": [{ "name": "Grande", "price": 3500 }] },
+      { "name": "Latte", "price": 2500, "variants": [{ "name": "Grande", "price": 3200 }] },
+      { "name": "Mocaccino", "price": 2700, "variants": [{ "name": "Grande", "price": 3500 }] },
+      { "name": "Café bombom", "description": "Espresso y leche condensada.", "price": 2500 },
+      { "name": "Chai latte", "price": 2300, "variants": [{ "name": "Grande", "price": 2700 }] },
+      { "name": "Té matcha", "price": 3490, "variants": [{ "name": "Con leche", "price": 3990 }] },
+      { "name": "Té cortado", "price": 1800 },
+      { "name": "Chocolate caliente", "price": 3000, "variants": [{ "name": "Grande", "price": 3500 }, { "name": "Con menta", "price": 3500 }, { "name": "Grande con menta", "price": 4000 }] }
+    ]
+  },
+  {
+    "id": "interludio-frios",
+    "title": "Fríos",
+    "subtitle": "Cafés, tés y batidos bien helados.",
+    "items": [
+      { "name": "Té helado árabe", "description": "Té rojo helado con maramiyye, salvia común en la región de Palestina.", "price": 3200, "variants": [{ "name": "Endulzado con miel", "price": 3700 }] },
+      { "name": "Té helado de variedades", "description": "Consulta por las variedades disponibles.", "price": 3000, "variants": [{ "name": "Endulzado con miel", "price": 3500 }] },
+      { "name": "Affogato", "description": "2 porciones de helado ahogadas en café.", "price": 4390 },
+      { "name": "Café helado", "description": "Café, leche, 2 porciones de helado con salsa, crema y galletas.", "price": 3800 },
+      { "name": "Frappé", "description": "Café, leche, hielo y salsa.", "price": 3000 },
+      { "name": "Ice bombom", "description": "Leche condensada, hielo, leche, café y canela.", "price": 3500, "note": "También disponible en versión frappé." },
+      { "name": "Ice coffee", "description": "Café americano y hielo.", "price": 2500 },
+      { "name": "Jugos frutales", "description": "Frutilla, frambuesa, piña y mango.", "price": 3000 },
+      { "name": "Milkshake", "description": "Helado o fruta licuada con leche. Helados: vainilla, nuez, chocolate o mocaccino. Frutas: mango, frutilla, frambuesa o piña.", "price": 3990, "note": "Con salsa de frambuesa, caramelo, chocolate o manjar." },
+      { "name": "Honey lemon", "description": "Miel, jugo de limón y soda.", "price": 2600 },
+      { "name": "Ice latte", "description": "Café, leche y hielo.", "price": 3000 },
+      { "name": "Capuchino ice", "description": "Café, leche y hielo.", "price": 3000, "variants": [{ "name": "Con esencia", "price": 3500 }] },
+      { "name": "Mocaccino ice", "description": "Café, chocolate, leche y hielo.", "price": 3500 }
+    ]
+  },
+  {
+    "id": "interludio-bebidas",
+    "title": "Bebidas",
+    "subtitle": "Una pausa refrescante.",
+    "items": [
+      { "name": "Coca Cola / Sprite", "description": "Zero o normal.", "price": 1350 },
+      { "name": "Jugo en botella", "description": "Durazno o naranja.", "price": 1200 }
+    ]
+  },
+  {
+    "id": "interludio-dulces",
+    "title": "Bocados dulces",
+    "subtitle": "El lado dulce del interludio.",
+    "items": [
+      { "name": "Crumble de manzana", "price": 3500 },
+      { "name": "Torta de zanahoria y nuez", "price": 3500 },
+      { "name": "Muffin de limón glaseado", "price": 1800 },
+      { "name": "Muffin marmoleado", "price": 1500 },
+      { "name": "Porción halawa", "description": "Cardamomo, avellana, pistacho o chocolate.", "price": 850 },
+      { "name": "Choco Dubai", "description": "Masa filo, cacao, pasta de pistacho y chips de chocolate.", "price": 3300 },
+      { "name": "Choco Ceregli", "description": "Masa filo de cacao, nueces y chocolate amargo.", "price": 1600 },
+      { "name": "Fatayer de manzana", "description": "Masa filo, manzana, nueces y pasas.", "price": 3400 },
+      { "name": "Smaliye", "description": "Hilos de masa crujiente, crema árabe y pistachos.", "price": 3490, "note": "Sujeto a disponibilidad." },
+      { "name": "Alfajor", "price": 850 },
+      { "name": "Bomba de trufa", "price": 650 },
+      { "name": "Mini pie de limón", "price": 1200 },
+      { "name": "Rollo de canela", "price": 1800 },
+      { "name": "Ceregli de frambuesa", "description": "Masa filo rellena de frambuesa y almíbar.", "price": 2800 },
+      { "name": "Ceregli tradicional", "description": "Masa filo, nueces y almendras.", "price": 1600 },
+      { "name": "Galletas New York rellenas", "description": "Chocolate, pie de limón, maracuyá o trufas al ron.", "price": 2700 },
+      { "name": "Greibe de dátil", "description": "Galleta árabe de mantequilla rellena de dátil.", "price": 1200, "note": "Sujeto a disponibilidad." },
+      { "name": "Dulces árabes tradicionales", "description": "Baklava, flor, harize, kinafe, daftar, ceregli y baklava de coco.", "price": 1000 },
+      { "name": "Mini kuchen de miga y manzana", "price": 1200 },
+      { "name": "Burma", "description": "Hebras de masa filo con frutos secos y almíbar.", "price": 2800 },
+      { "name": "Mini Berlín de chocolate y avellana", "price": 800 },
+      { "name": "Tiramisú", "price": 4000 },
+      { "name": "Cheesecake de Lotus", "price": 3800 },
+      { "name": "Gomita de Narnia", "description": "Gomitas de sabores frutales.", "price": 300 }
+    ]
+  },
+  {
+    "id": "interludio-helados",
+    "title": "Helados",
+    "subtitle": "Cremosos, por porción.",
+    "items": [
+      { "name": "Selección de helados cremosos", "description": "Sabores disponibles hoy: vainilla, pistacho, Snickers y Baileys. Precio por porción.", "price": 1890, "note": "Consultar disponibilidad." },
+      { "name": "Adicional: salsa, crema o galletas", "price": 300 },
+      { "name": "Adicional: reducción de granada", "description": "Bañados en reducción artesanal de jugo de granada pura: contraste agridulce intenso y notas frutales.", "price": 450 }
+    ]
+  },
+  {
+    "id": "interludio-despensa",
+    "title": "Despensa Fadwa",
+    "subtitle": "Sabores de Palestina para llevar a casa.",
+    "items": [
+      { "name": "Aceitunas trilladas", "description": "Estilo palestino, 310 g.", "price": 5200 },
+      { "name": "Makdus", "description": "Berenjena árabe en aceite de oliva y nueces, 650 g.", "price": 8490 },
+      { "name": "Hojas de parra", "description": "12 hojas de parra rellenas de arroz y carne condimentada.", "price": 6590 },
+      { "name": "Mlokhied", "description": "Planta herbácea conocida en español como yute comestible, perfecta para preparar guiso de mlokhied con carne de res o pollo, acompañado de arroz árabe y un toque de limón.", "price": 5900 },
+      { "name": "Bolsa de sumac", "description": "Especia de sabor cítrico, ideal para ensaladas, carnes y aderezos.", "price": 1200 },
+      { "name": "Aliños Chicken y Meat", "price": 3390 },
+      { "name": "Zatar", "description": "Mezcla de hierbas, sésamo y sumac. Delicioso con aceite de oliva para untar el pan.", "price": 5790 },
+      { "name": "Sameh vegetal", "description": "Mantequilla vegetal hecha de aceite de palma; sirve para preparaciones dulces o saladas.", "price": 6990 },
+      { "name": "Arroz basmati", "price": 5000 },
+      { "name": "Tahini", "price": 9000, "note": "Precio desde $9.000." },
+      { "name": "Halawa (375 g)", "description": "Dulce tradicional árabe elaborado con pasta de sésamo (tahini). Sabores: avellana, cardamomo, pistacho y chocolate.", "price": 6300 },
+      { "name": "Caja de dulces árabes surtidos", "description": "10 dulces tradicionales.", "price": 10000 },
+      { "name": "Caja gomitas de Narnia Cherry Berry", "description": "250 g.", "price": 4800 },
+      { "name": "Caja gomitas de Narnia Granada Pistacho", "description": "350 g.", "price": 7800 },
+      { "name": "Caja gomitas de Narnia de coco", "description": "350 g.", "price": 7800 },
+      { "name": "Sahlep con canela", "description": "Bebida tradicional árabe, postre cremoso de invierno y verano, compuesto de harina de orquídea silvestre (tubérculo) combinada con leche o agua, además de agua de rosas y canela.", "price": 6000 },
+      { "name": "Caja de té", "description": "Sabores: granada, piña, manzana roja y cereza.", "price": 4250 },
+      { "name": "Café turco para preparar", "price": 8990 },
+      { "name": "Esencia agua de rosas", "price": 3490 },
+      { "name": "Agua de rosas corporal", "price": 4500 },
+      { "name": "Jabón de olivo", "price": 4500 }
+    ]
+  }
+]

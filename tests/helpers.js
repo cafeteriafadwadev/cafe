@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createApp } from '../server/app.js';
 import { openLocalDatabase } from '../db/local.js';
 
-export const app = createApp({ menuTemplate: readFileSync(new URL('../scripts/menu-template.html', import.meta.url), 'utf8'), adminTemplate: readFileSync(new URL('../admin.html', import.meta.url), 'utf8') });
+export const app = createApp({ menuTemplate: readFileSync(new URL('../scripts/menu-template.html', import.meta.url), 'utf8'), interludioTemplate: readFileSync(new URL('../scripts/interludio-template.html', import.meta.url), 'utf8'), adminTemplate: readFileSync(new URL('../admin.html', import.meta.url), 'utf8') });
 export const testPassword = 'Cafe-prueba-segura-2026';
 export const setupSecret = 'setup-test-only-secret-not-for-production-12345';
 export async function fixture({ initialize = true } = {}) {

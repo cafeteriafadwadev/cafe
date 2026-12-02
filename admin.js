@@ -54,12 +54,22 @@ function configureLogin(session) {
   $('#setup-token').required = tokenRequired;
 }
 function allItems() { return categories.flatMap(category => category.items); }
+// Categories are grouped by the page they belong to; titles such as «Salado» repeat across menus.
+const MENU_LABELS = { carta: 'Carta', interludio: 'Menú Interludio' };
+const menuLabel = category => MENU_LABELS[category.menu] || category.menu;
+function categoryOptions(withMenuFilter = false) {
+  return Object.keys(MENU_LABELS).map(menu => {
+    const group = categories.filter(c => c.menu === menu);
+    if (!group.length) return '';
+    return `<optgroup label="${escape(MENU_LABELS[menu])}">${withMenuFilter ? `<option value="menu:${escape(menu)}">Todo: ${escape(MENU_LABELS[menu])}</option>` : ''}${group.map(c => `<option value="${escape(c.id)}">${escape(c.title)}</option>`).join('')}</optgroup>`;
+  }).join('');
+}
 function render() {
   const filter = $('#category-filter').value;
-  $('#category-filter').innerHTML = '<option value="">Todas las categorías</option>' + categories.map(c => `<option value="${escape(c.id)}">${escape(c.title)}</option>`).join('');
+  $('#category-filter').innerHTML = '<option value="">Todas las categorías</option>' + categoryOptions(true);
   $('#category-filter').value = filter;
-  const visible = categories.filter(c => !filter || c.id === filter);
-  $('#products').innerHTML = visible.map(category => `<section class="menu-section"><div class="section-heading"><h2>${escape(category.title)}</h2><span class="section-diamond" aria-hidden="true">◇</span></div><div class="menu-grid">${category.items.map(item => `<article class="menu-item"><div class="item-line"><h3>${escape(item.title)}</h3><span class="price">${money(item.price)}</span></div>${item.description ? `<p class="item-description">${escape(item.description)}</p>` : ''}${item.variants.length ? `<dl class="variants">${item.variants.map(v => `<div><dt>${escape(v.name)}</dt><dd>${money(v.price)}</dd></div>`).join('')}</dl>` : ''}<div class="item-actions"><span class="badge ${item.active ? '' : 'inactive'}">${item.active ? 'Activo' : 'Inactivo'}</span><button class="text-button" data-edit="${escape(item.id)}" aria-label="Editar ${escape(item.title)}">Editar</button><button class="text-button delete-button" data-delete="${escape(item.id)}" aria-label="Eliminar ${escape(item.title)}">Eliminar</button></div></article>`).join('') || '<p class="field-help">Sin productos en esta categoría.</p>'}</div></section>`).join('');
+  const visible = categories.filter(c => !filter || (filter.startsWith('menu:') ? c.menu === filter.slice(5) : c.id === filter));
+  $('#products').innerHTML = visible.map(category => `<section class="menu-section"><div class="section-heading"><div><p class="section-number">${escape(menuLabel(category))}</p><h2>${escape(category.title)}</h2></div><span class="section-diamond" aria-hidden="true">◇</span></div><div class="menu-grid">${category.items.map(item => `<article class="menu-item"><div class="item-line"><h3>${escape(item.title)}</h3><span class="price">${money(item.price)}</span></div>${item.description ? `<p class="item-description">${escape(item.description)}</p>` : ''}${item.variants.length ? `<dl class="variants">${item.variants.map(v => `<div><dt>${escape(v.name)}</dt><dd>${money(v.price)}</dd></div>`).join('')}</dl>` : ''}<div class="item-actions"><span class="badge ${item.active ? '' : 'inactive'}">${item.active ? 'Activo' : 'Inactivo'}</span><button class="text-button" data-edit="${escape(item.id)}" aria-label="Editar ${escape(item.title)}">Editar</button><button class="text-button delete-button" data-delete="${escape(item.id)}" aria-label="Eliminar ${escape(item.title)}">Eliminar</button></div></article>`).join('') || '<p class="field-help">Sin productos en esta categoría.</p>'}</div></section>`).join('');
   const items = allItems();
   $('#product-count').textContent = `${items.length} productos · ${items.filter(i => i.active).length} activos`;
 }
@@ -105,7 +115,7 @@ function openEditor(item = null) {
   editing = item;
   form.reset();
   form.elements.title.setCustomValidity('');
-  $('#item-category').innerHTML = categories.map(c => `<option value="${escape(c.id)}">${escape(c.title)}</option>`).join('');
+  $('#item-category').innerHTML = categoryOptions();
   $('#editor-title').textContent = item ? 'Editar producto' : 'Agregar producto';
   $('#form-error').hidden = true;
   $('#variants').replaceChildren();
@@ -114,7 +124,8 @@ function openEditor(item = null) {
     for (const key of ['title', 'description', 'price', 'categoryId', 'note']) form.elements[key].value = item[key];
     form.elements.active.checked = item.active;
     item.variants.forEach(addVariant);
-  } else if ($('#category-filter').value) form.elements.categoryId.value = $('#category-filter').value;
+  } else if ($('#category-filter').value.startsWith('menu:')) form.elements.categoryId.value = categories.find(c => c.menu === $('#category-filter').value.slice(5))?.id ?? '';
+  else if ($('#category-filter').value) form.elements.categoryId.value = $('#category-filter').value;
   $('#editor').showModal();
   form.elements.title.focus();
 }

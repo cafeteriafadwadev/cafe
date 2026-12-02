@@ -15,7 +15,7 @@ const server = await createServer({
           res.writeHead(403); res.end('Host no permitido'); return;
         }
         const path = new URL(req.url, 'http://127.0.0.1:4173').pathname;
-        if (!path.startsWith('/api/') && !['/admin', '/admin.html', '/carta', '/carta.html'].includes(path)) return next();
+        if (!path.startsWith('/api/') && !['/admin', '/admin.html', '/carta', '/carta.html', '/interludio', '/interludio.html'].includes(path)) return next();
         try {
           const chunks = [];
           let bytes = 0;

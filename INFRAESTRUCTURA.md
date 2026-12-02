@@ -101,7 +101,7 @@ Cuando una persona abre la carta ocurre lo siguiente:
 3. El navegador establece HTTPS con el borde público de Railway.
 4. Railway entrega la solicitud al servicio `web` en el puerto 8080.
 5. Node.js reconoce la ruta solicitada.
-6. Para `/carta` o `/api/menu`, el backend consulta SQLite.
+6. Para `/carta`, `/interludio` o `/api/menu`, el backend consulta SQLite.
 7. El servidor devuelve HTML renderizado o JSON, según la ruta.
 
 Para una modificación administrativa, se agregan controles adicionales: sesión válida, origen de la solicitud, tipo de contenido JSON, validación de campos y control de versión del producto.
@@ -112,7 +112,8 @@ Para una modificación administrativa, se agregan controles adicionales: sesión
 |---|---|---|
 | `/` | Página principal | Público |
 | `/carta` y `/carta.html` | Carta renderizada desde la base | Público |
-| `/api/menu` | Menú en formato JSON | Público, solo lectura |
+| `/interludio` y `/interludio.html` | Menú Interludio Cultural renderizado desde la base | Público (sin enlace en la portada) |
+| `/api/menu` | Menú en formato JSON (`?menu=interludio` para el Interludio) | Público, solo lectura |
 | `/admin` | Interfaz de administración | Página pública; acciones protegidas |
 | `/api/session` | Estado de sesión | Público |
 | `/api/auth/login` | Inicio de sesión | Credenciales propias |
