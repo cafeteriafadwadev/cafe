@@ -133,13 +133,19 @@ h1 em{font-style:italic;font-weight:500;color:var(--teal)}
 
 /* ---------- Print: an A4 copy of the improved menu ---------- */
 @media print{
-  @page{size:A4;margin:12mm}
-  html,body{background:#fff}
+  /* Edge to edge: the paper fills the whole A4, and the frame is redrawn on every page. */
+  @page{size:A4;margin:0}
+  html,body{background:var(--paper);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{padding:0}
   body::before,.chips-bar,.site-footer,.skip-link,#menu-status,#retry-menu,.sheet-footer .menu-count{display:none!important}
-  /* A4 is narrower than the phone breakpoint, so the desktop layout is restored here. */
-  .sheet{max-width:none;margin:0;padding:30px 40px 24px;border:1px solid var(--gold);box-shadow:none;animation:none}
-  .sheet::before{inset:8px}
+  /* A4 is narrower than the phone breakpoint, so the desktop layout is restored here.
+     Cloned padding gives every page, not just the first and last, room inside the frame. */
+  .sheet{max-width:none;margin:0;padding:15mm 17mm 13mm;border:0;background:none;box-shadow:none;animation:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  /* Fixed boxes repeat on each printed page. */
+  .sheet::before{position:fixed;inset:6mm;border:1px solid var(--gold);outline:1px solid var(--gold-soft);outline-offset:-5px}
+  .corner{position:fixed;width:18px;height:18px}
+  .corner.tl,.corner.tr{top:calc(6mm - 8px)}.corner.bl,.corner.br{bottom:calc(6mm - 8px)}
+  .corner.tl,.corner.bl{left:calc(6mm - 8px)}.corner.tr,.corner.br{right:calc(6mm - 8px)}
   .logo{width:96px;margin-bottom:12px}
   h1{font-size:46px}
   h1 .kicker{font-size:10px;margin-bottom:10px}
