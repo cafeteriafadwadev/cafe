@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caja · Club Fadwa</title>
+    <meta name="theme-color" content="#4FACAD" />
+    <link rel="icon" type="image/png" href="/img/logo-fadwa.png" />
+    <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script type="module" src="/js/caja.js"></script>
+  </head>
+  <body>
+    <header class="barra">
+      <a class="marca" href="/caja">
+        <img src="/img/logo-fadwa.png" alt="Cafetería Fadwa" width="520" height="575" />
+        <span>Club Fadwa<small>Caja</small></span>
+      </a>
+      <nav class="pestanas" id="pestanas" role="tablist" hidden>
+        <button type="button" role="tab" data-vista="atender">Atender</button>
+        <button type="button" role="tab" data-vista="nuevo">Nuevo cliente</button>
+        <button type="button" role="tab" data-vista="admin" id="pestana-admin" hidden>Administración</button>
+      </nav>
+      <span id="usuario-actual" class="usuario"></span>
+      <button id="btn-salir" class="texto" hidden>Salir</button>
+    </header>
+
+    <main class="contenedor ancho">
+      <section id="vista-login" hidden>
+        <div class="contenedor">
+          <div class="tarjeta">
+            <h1>Ingreso del personal</h1>
+            <form id="form-login" novalidate>
+              <div class="campo">
+                <label for="login-usuario">Usuario</label>
+                <input id="login-usuario" name="usuario" autocomplete="username" autocapitalize="none" required />
+              </div>
+              <div class="campo">
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+              </div>
+              <p class="error-form" role="alert"></p>
+              <button type="submit" class="bloque">Entrar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="vista-atender" class="pila" hidden>
+        <form id="form-buscar" class="tarjeta" novalidate>
+          <div class="fila">
+            <div class="crece">
+              <label for="buscar-rut">RUT del cliente</label>
+              <input id="buscar-rut" name="rut" class="grande" placeholder="12.345.678-5" autocomplete="off" required />
+            </div>
+            <button type="submit">Buscar</button>
+          </div>
+          <p class="error-form" role="alert"></p>
+        </form>
+        <div id="ficha"></div>
+      </section>
+
+      <section id="vista-nuevo" hidden>
+        <div class="contenedor">
+          <div class="tarjeta">
+            <h1>Registrar cliente</h1>
+            <p class="suave">Recibe 10 pts de bienvenida. Pide al cliente que escriba su PIN.</p>
+            <form id="form-nuevo" novalidate>
+              <div class="campo">
+                <label for="nuevo-rut">RUT</label>
+                <input id="nuevo-rut" name="rut" autocomplete="off" required />
+              </div>
+              <div class="campo">
+                <label for="nuevo-nombre">Nombre</label>
+                <input id="nuevo-nombre" name="nombre" autocomplete="off" maxlength="100" required />
+              </div>
+              <div class="campo">
+                <label for="nuevo-nacimiento">Fecha de nacimiento</label>
+                <input id="nuevo-nacimiento" name="fechaNacimiento" type="date" />
+                <p class="ayuda">Opcional, para el bono de cumpleaños.</p>
+              </div>
+              <div class="fila">
+                <div class="campo crece">
+                  <label for="nuevo-email">Email</label>
+                  <input id="nuevo-email" name="email" type="email" autocomplete="off" maxlength="254" />
+                </div>
+                <div class="campo crece">
+                  <label for="nuevo-telefono">Teléfono</label>
+                  <input id="nuevo-telefono" name="telefono" type="tel" autocomplete="off" maxlength="20" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="nuevo-pin">PIN de 4 dígitos (lo escribe el cliente)</label>
+                <input id="nuevo-pin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required />
+              </div>
+              <p class="error-form" role="alert"></p>
+              <button type="submit" class="bloque">Registrar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="vista-admin" class="pila" hidden></section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "sistema-puntos",
+  "version": "0.1.0",
+  "description": "Programa de fidelización por puntos para cafetería: panel de caja y portal de clientes.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "db:migrar": "node --env-file-if-exists=.env src/db/migrar.js",
+    "db:semilla": "node --env-file-if-exists=.env src/db/semilla.js",
+    "test": "node --env-file-if-exists=.env --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "nodemailer": "^10.0.12",
+    "pg": "^8.23.0"
+  }
+}
