@@ -20,6 +20,7 @@ import {
   rangoNivel,
 } from '../shared/calculos.js';
 import { formatoClp } from '../shared/formato.js';
+import { versionActual } from './programa.js';
 
 /**
  * Registra una compra y aplica, en este orden:
@@ -33,6 +34,7 @@ export async function registrarCompra({ clienteId, monto: montoOriginal, descuen
     throw new ErrorNegocio(`El monto debe ser un número entero entre 1 y ${formatoClp(MONTO_MAXIMO_COMPRA)}`);
   }
 
+  const reglas = versionActual(); // versión con que se calcula esta compra
   return conTransaccion(async (tx) => {
     await sincronizarCliente(tx, clienteId, ahora);
     const {
@@ -50,9 +52,9 @@ export async function registrarCompra({ clienteId, monto: montoOriginal, descuen
     const {
       rows: [compra],
     } = await tx.query(
-      `INSERT INTO compras (cliente_id, monto, nivel, multiplicador, factor_dia, puntos, usuario_id, creado_en)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-      [clienteId, monto, cliente.nivel, calculo.multiplicador, calculo.factorDia, calculo.puntos, usuarioId, ahora],
+      `INSERT INTO compras (cliente_id, monto, nivel, multiplicador, factor_dia, puntos, usuario_id, creado_en, regla_version, regla_huella)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+      [clienteId, monto, cliente.nivel, calculo.multiplicador, calculo.factorDia, calculo.puntos, usuarioId, ahora, reglas.version, reglas.huella],
     );
     if (descuento) await marcarDescuentoUsado(tx, { id: descuento.id, compraId: compra.id, usuarioId, ahora });
     if (calculo.puntos > 0) {

@@ -57,7 +57,7 @@ npm test
 ```
 src/
   shared/        Reglas y lógica pura, compartidas con el navegador (/shared)
-    reglas.js      ← todos los parámetros del programa (niveles, bonos, catálogo…)
+    reglas.js      ← reglas vigentes (las define la plataforma; los valores del archivo son solo el respaldo de desarrollo)
     calculos.js    puntos, niveles, racha, fechas en hora de Chile
     rut.js         validación y formato de RUT
   services/      Casos de uso sobre la base de datos (clientes, compras, canjes…)
@@ -67,9 +67,16 @@ public/          index.html (portal), caja.html, CSS y JS del navegador
 test/
 ```
 
-Para cambiar una regla (umbrales, multiplicadores, bonos), edita `src/shared/reglas.js`.
+### Las reglas las define la plataforma de Fadwa
 
-El catálogo de recompensas se administra en **Caja → Administración** (agregar, editar, eliminar y restaurar). `CATALOGO` en `reglas.js` es solo el catálogo inicial: `npm run db:semilla` lo carga si la base no tiene recompensas y nunca pisa los cambios hechos desde la interfaz. Eliminar una recompensa la oculta de la caja y del portal, pero los canjes ya hechos conservan su nombre y puntos.
+Niveles, multiplicadores, doble puntos, bonos, vencimientos, cupones, descuento de reactivación y catálogo de recompensas **no se editan aquí**: se administran, versionan y publican en la plataforma (`GET /servicio/fidelizacion/reglas`). El club las consulta al arrancar y cada `REGLAS_REFRESCO_MIN` minutos (con ETag), guarda la última copia en la tabla `programa_reglas` y marca cada compra con la versión de reglas con que se calculó (`compras.regla_version` y `regla_huella`).
+
+- Si la plataforma no responde, el club sigue con la última copia guardada; `GET /api/staff/programa` muestra la fuente (`plataforma`, `cache` o `iniciales`), la versión y el último error.
+- En producción exige `PLATAFORMA_URL` (https) y `FIDELIZACION_TOKEN_SERVICIO` (mínimo 32 caracteres); sin reglas de la plataforma ni copia guardada no arranca. `REGLAS_LOCALES=1` permite arrancar con las iniciales solo en una emergencia.
+- El navegador recibe las reglas vigentes en `/shared/reglas.js`, que el servidor genera; no es el archivo estático.
+- Los identificadores de nivel y de cupón vienen de la plataforma (la base ya no los restringe a bronce/plata/oro).
+
+El catálogo de recompensas lo define la plataforma y el club lo sincroniza a su tabla `recompensas` (alta y cambio por código; las que salen del catálogo se desactivan). Caja → Administración solo lo muestra; editarlo desde el club responde 409. Los canjes ya hechos conservan su nombre y puntos. `npm run db:semilla` solo carga el catálogo de respaldo si la base está vacía (desarrollo).
 
 ## Cómo funcionan las reglas
 
