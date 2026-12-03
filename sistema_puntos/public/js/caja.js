@@ -459,89 +459,21 @@ function tarjetaEnRiesgo(s) {
 }
 
 function tarjetaRecompensas(recompensas) {
-  /** Recompensa cargada en el formulario para editar; null = agregar una nueva. */
-  let editando = null;
-  const titulo = el('h3', null, 'Agregar recompensa');
-  const botonGuardar = el('button', { type: 'submit' }, 'Agregar');
-  const botonCancelar = el('button', { type: 'button', class: 'texto', hidden: true, onclick: () => cargarEnFormulario(null) }, 'Cancelar');
-  const form = el('form', { novalidate: true },
-    el('div', { class: 'fila' },
-      el('div', { class: 'crece' }, el('label', { for: 'rec-nombre' }, 'Nombre'), el('input', { id: 'rec-nombre', name: 'nombre', maxlength: 100, autocomplete: 'off', required: true })),
-      el('div', { class: 'crece' }, el('label', { for: 'rec-descripcion' }, 'Descripción (opcional)'), el('input', { id: 'rec-descripcion', name: 'descripcion', maxlength: 150, autocomplete: 'off', placeholder: 'Ej.: solo tamaño mediano' })),
-      el('div', null, el('label', { for: 'rec-puntos' }, 'Puntos'), el('input', { id: 'rec-puntos', name: 'puntos', type: 'number', min: 1, max: 100000, step: 1, inputmode: 'numeric', required: true })),
-      botonGuardar,
-      botonCancelar,
-    ),
-    el('p', { class: 'error-form', role: 'alert' }),
-  );
-
-  function cargarEnFormulario(r) {
-    editando = r;
-    form.reset();
-    form.querySelector('.error-form').textContent = '';
-    titulo.textContent = r ? `Editar "${r.nombre}"` : 'Agregar recompensa';
-    botonGuardar.textContent = r ? 'Guardar cambios' : 'Agregar';
-    botonCancelar.hidden = !r;
-    if (r) {
-      form.elements.nombre.value = r.nombre;
-      form.elements.descripcion.value = r.descripcion ?? '';
-      form.elements.puntos.value = r.puntos;
-      form.elements.nombre.focus();
-    }
-  }
-
-  manejarEnvio(form, async ({ nombre, descripcion, puntos }) => {
-    const datos = { nombre, descripcion, puntos: Number(puntos) };
-    const guardada = editando
-      ? await llamar('PATCH', `/staff/admin/recompensas/${editando.id}`, datos)
-      : await llamar('POST', '/staff/admin/recompensas', datos);
-    toast(`"${guardada.nombre}" ${editando ? 'actualizada' : 'agregada'} (${guardada.puntos} pts)`);
-    cargarAdmin();
-  });
-
-  const item = (r) =>
-    el('li', null,
-      el('div', { class: 'principal' },
-        el('strong', null, r.nombre),
-        r.descripcion && el('div', { class: 'pequeno suave' }, r.descripcion),
-      ),
-      el('span', { class: 'num' }, `${r.puntos} pts`),
-      r.activa
-        ? [
-            el('button', { class: 'chico texto', onclick: () => cargarEnFormulario(r) }, 'Editar'),
-            el('button', {
-              class: 'chico texto',
-              onclick: (e) => accion(e.currentTarget, `¿Eliminar "${r.nombre}"? Dejará de aparecer en la caja y el portal. Puedes restaurarla después.`, async () => {
-                await llamar('DELETE', `/staff/admin/recompensas/${r.id}`);
-                toast(`"${r.nombre}" eliminada`);
-                cargarAdmin();
-              }),
-            }, 'Eliminar'),
-          ]
-        : el('button', {
-            class: 'chico texto',
-            onclick: (e) => accion(e.currentTarget, `¿Restaurar "${r.nombre}"? Volverá a aparecer en la caja y el portal.`, async () => {
-              await llamar('POST', `/staff/admin/recompensas/${r.id}/restaurar`);
-              toast(`"${r.nombre}" restaurada`);
-              cargarAdmin();
-            }),
-          }, 'Restaurar'),
-    );
-
+  // El catálogo lo define la plataforma de Fadwa: aquí solo se consulta.
   const activas = recompensas.filter((r) => r.activa);
-  const eliminadas = recompensas.filter((r) => !r.activa);
   return el('div', { class: 'tarjeta' },
     el('h2', null, 'Recompensas'),
-    el('p', { class: 'pequeno suave' }, 'Los cambios se aplican de inmediato en la caja y el portal. Los canjes ya hechos conservan su nombre y puntos.'),
+    el('p', { class: 'pequeno suave' }, 'El catálogo se administra desde la plataforma de Fadwa y se actualiza solo. Los canjes ya hechos conservan su nombre y puntos.'),
     activas.length === 0
       ? el('p', { class: 'suave' }, 'No hay recompensas activas.')
-      : el('ul', { class: 'lista' }, activas.map(item)),
-    titulo,
-    form,
-    eliminadas.length > 0 && [
-      el('h3', null, 'Eliminadas'),
-      el('ul', { class: 'lista suave' }, eliminadas.map(item)),
-    ],
+      : el('ul', { class: 'lista' }, activas.map((r) =>
+          el('li', null,
+            el('div', { class: 'principal' },
+              el('strong', null, r.nombre),
+              r.descripcion && el('div', { class: 'pequeno suave' }, r.descripcion),
+            ),
+            el('span', { class: 'num' }, `${r.puntos} pts`),
+          ))),
   );
 }
 

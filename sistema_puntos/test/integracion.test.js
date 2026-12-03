@@ -3,10 +3,10 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calcularDv } from '../src/shared/rut.js';
-import { MONTO_MAXIMO_COMPRA } from '../src/shared/reglas.js';
+import { MONTO_MAXIMO_COMPRA, REGLAS_INICIALES } from '../src/shared/reglas.js';
 
 const URL_TEST = process.env.DATABASE_URL_TEST;
-const TABLAS = ['codigos_descuento', 'sesiones', 'historial_niveles', 'cupones', 'movimientos_puntos', 'canjes', 'compras', 'recompensas', 'clientes', 'usuarios'];
+const TABLAS = ['programa_reglas', 'codigos_descuento', 'sesiones', 'historial_niveles', 'cupones', 'movimientos_puntos', 'canjes', 'compras', 'recompensas', 'clientes', 'usuarios'];
 
 /** Mediodía en Chile del día indicado, para que no haya dudas de fecha por zona horaria. */
 const dia = (iso) => new Date(`${iso}T15:00:00Z`);
@@ -18,7 +18,7 @@ function nuevoRut() {
 }
 
 describe('integración con PostgreSQL', { skip: URL_TEST ? false : 'define DATABASE_URL_TEST para correrlos' }, () => {
-  let pool, conTransaccion, cargarCatalogo, clientes, compras, canjes, recompensas, usuarios, mantenimiento, servidor, base;
+  let pool, conTransaccion, cargarCatalogo, programa, clientes, compras, canjes, recompensas, usuarios, mantenimiento, servidor, base;
   let promociones, descuentos, estadisticas;
 
   before(async () => {
@@ -38,6 +38,7 @@ describe('integración con PostgreSQL', { skip: URL_TEST ? false : 'define DATAB
     promociones = await import('../src/services/promociones.js');
     descuentos = await import('../src/services/descuentos.js');
     estadisticas = await import('../src/services/estadisticas.js');
+    programa = await import('../src/services/programa.js');
 
     await pool.query(`DROP TABLE IF EXISTS ${TABLAS.join(', ')} CASCADE`);
     await migrar(pool);
@@ -331,60 +332,63 @@ describe('integración con PostgreSQL', { skip: URL_TEST ? false : 'define DATAB
   // ------------------------------------------------------------ administración de recompensas
   // Van después de "canje: …", que depende del orden del catálogo sembrado.
 
-  test('recompensas: crear, editar, eliminar y restaurar', async () => {
+  /** Lo que haría el refresco desde la plataforma: deja la tabla igual al catálogo recibido. */
+  const sincronizarCatalogo = (catalogo) => conTransaccion((tx) => programa.sincronizarCatalogo(tx, catalogo));
+  const rec = (codigo, nombre, puntos, extra = {}) => ({ codigo, nombre, descripcion: '', puntos, activa: true, ...extra });
+  const catalogoInicial = () => REGLAS_INICIALES.catalogo.map((c) => ({ ...c }));
+
+  test('recompensas: el catálogo lo define la plataforma, no se edita en el club', async () => {
+    for (const accion of [recompensas.crearRecompensa, recompensas.editarRecompensa, recompensas.eliminarRecompensa, recompensas.restaurarRecompensa]) {
+      await assert.rejects(accion({ nombre: 'X', puntos: 1 }), { status: 409, message: /plataforma de Fadwa/ });
+    }
+  });
+
+  test('recompensas: se sincronizan desde la plataforma (alta, cambio de precio, baja y restauración)', async () => {
     const ahora = dia('2025-01-20');
     const id = await crearCliente();
     await canjes.ajustarPuntos({ clienteId: id, puntos: 100, motivo: 'saldo de prueba', ahora });
-    const enCatalogo = async (recompensaId) =>
-      (await clientes.estadoSincronizado(id, ahora)).catalogo.find((r) => r.id === recompensaId);
+    const idDe = async (codigo) => (await pool.query('SELECT id FROM recompensas WHERE codigo = $1', [codigo])).rows[0]?.id;
+    const visible = async (codigo) => {
+      const recompensaId = await idDe(codigo);
+      return (await clientes.estadoSincronizado(id, ahora)).catalogo.find((r) => r.id === recompensaId);
+    };
 
-    const helado = await recompensas.crearRecompensa({ nombre: 'Café helado', puntos: 40, descripcion: ' Solo en verano ' });
-    assert.deepEqual(await enCatalogo(helado.id), { id: helado.id, nombre: 'Café helado', descripcion: 'Solo en verano', puntos: 40, faltan: 0 });
+    await sincronizarCatalogo([...catalogoInicial(), rec('cafe-helado', 'Café helado', 40, { descripcion: 'Solo en verano' })]);
+    const helado = await visible('cafe-helado');
+    assert.deepEqual(helado, { id: helado.id, nombre: 'Café helado', descripcion: 'Solo en verano', puntos: 40, faltan: 0 });
 
-    await assert.rejects(recompensas.crearRecompensa({ nombre: 'CAFÉ HELADO', puntos: 10 }), { status: 409 });
-    await assert.rejects(recompensas.crearRecompensa({ nombre: ' ', puntos: 10 }), /Falta el nombre/);
-    for (const puntos of [0, 100_001, 1.5, '40', undefined]) {
-      await assert.rejects(recompensas.crearRecompensa({ nombre: 'Otra', puntos }), /entero entre 1 y/);
-    }
-
-    await recompensas.editarRecompensa({ id: helado.id, nombre: 'Café helado', puntos: 45, descripcion: '' });
-    assert.deepEqual(await enCatalogo(helado.id), { id: helado.id, nombre: 'Café helado', descripcion: null, puntos: 45, faltan: 0 });
+    // La plataforma cambia el precio: una caja que mostraba 40 pts no cobra uno distinto sin confirmar.
+    await sincronizarCatalogo([...catalogoInicial(), rec('cafe-helado', 'Café helado', 45)]);
+    assert.deepEqual(await visible('cafe-helado'), { id: helado.id, nombre: 'Café helado', descripcion: null, puntos: 45, faltan: 0 });
     await assert.rejects(
       canjes.canjearRecompensa({ clienteId: id, recompensaId: helado.id, puntosEsperados: 40, ahora }),
       { status: 409, message: /cambió a 45 pts/ },
     );
 
-    await recompensas.eliminarRecompensa(helado.id);
-    assert.equal(await enCatalogo(helado.id), undefined);
+    // Sale del catálogo: deja de aparecer y no se puede canjear.
+    await sincronizarCatalogo(catalogoInicial());
+    assert.equal(await visible('cafe-helado'), undefined);
     await assert.rejects(canjes.canjearRecompensa({ clienteId: id, recompensaId: helado.id, ahora }), { status: 404 });
 
-    // Eliminada, su nombre queda libre; restaurarla no puede duplicar el de otra activa.
-    const otra = await recompensas.crearRecompensa({ nombre: 'café helado', puntos: 30 });
-    await assert.rejects(recompensas.restaurarRecompensa(helado.id), { status: 409 });
-    await recompensas.eliminarRecompensa(otra.id);
-    await recompensas.restaurarRecompensa(helado.id);
-    assert.equal((await enCatalogo(helado.id)).puntos, 45);
-
-    const { rows } = await pool.query('SELECT codigo FROM recompensas WHERE id = ANY($1) ORDER BY id', [[helado.id, otra.id]]);
-    assert.deepEqual(rows.map((r) => r.codigo), ['cafe-helado', 'cafe-helado-2']);
-
-    for (const accion of [recompensas.eliminarRecompensa, recompensas.restaurarRecompensa]) {
-      await assert.rejects(accion(999_999), { status: 404 });
-    }
-    await assert.rejects(recompensas.editarRecompensa({ id: 999_999, nombre: 'X', puntos: 1 }), { status: 404 });
+    // Vuelve: se reactiva la misma fila.
+    await sincronizarCatalogo([...catalogoInicial(), rec('cafe-helado', 'Café helado', 45)]);
+    assert.equal((await visible('cafe-helado')).puntos, 45);
+    assert.equal(await idDe('cafe-helado'), helado.id);
+    await sincronizarCatalogo(catalogoInicial());
   });
 
-  test('recompensas: editar o eliminar no altera canjes pasados', async () => {
+  test('recompensas: un cambio en la plataforma no altera canjes pasados', async () => {
     const id = await crearCliente();
-    const muffin = await recompensas.crearRecompensa({ nombre: 'Muffin', puntos: 8 });
+    await sincronizarCatalogo([...catalogoInicial(), rec('muffin', 'Muffin', 8)]);
+    const { rows: [muffin] } = await pool.query(`SELECT id FROM recompensas WHERE codigo = 'muffin'`);
     const { resultado } = await canjes.canjearRecompensa({
       clienteId: id,
       recompensaId: muffin.id,
       puntosEsperados: 8,
       ahora: dia('2025-01-20'),
     });
-    await recompensas.editarRecompensa({ id: muffin.id, nombre: 'Muffin de arándanos', puntos: 20 });
-    await recompensas.eliminarRecompensa(muffin.id);
+    await sincronizarCatalogo([...catalogoInicial(), rec('muffin', 'Muffin de arándanos', 20)]);
+    await sincronizarCatalogo(catalogoInicial());
 
     const { rows: [canje] } = await pool.query('SELECT puntos FROM canjes WHERE id = $1', [resultado.canjeId]);
     assert.equal(canje.puntos, 8);
@@ -393,10 +397,12 @@ describe('integración con PostgreSQL', { skip: URL_TEST ? false : 'define DATAB
     assert.equal(movimiento.descripcion, 'Canje: Muffin');
   });
 
-  test('semilla: no pisa el catálogo administrado', async () => {
+  test('semilla: solo carga si no hay recompensas y no pisa lo sincronizado', async () => {
     const porCodigo = async (codigo) => (await pool.query('SELECT * FROM recompensas WHERE codigo = $1', [codigo])).rows[0];
-    await recompensas.editarRecompensa({ id: (await porCodigo('te-sobre')).id, nombre: 'Té en hebras', puntos: 18 });
-    await recompensas.eliminarRecompensa((await porCodigo('combo-pasteleria')).id);
+    const cambiado = catalogoInicial()
+      .filter((c) => c.codigo !== 'combo-pasteleria')
+      .map((c) => (c.codigo === 'te-sobre' ? { ...c, nombre: 'Té en hebras', puntos: 18 } : c));
+    await sincronizarCatalogo(cambiado);
 
     assert.equal(await cargarCatalogo(pool), 0);
     assert.equal((await porCodigo('te-sobre')).nombre, 'Té en hebras');
@@ -460,7 +466,7 @@ describe('integración con PostgreSQL', { skip: URL_TEST ? false : 'define DATAB
     assert.equal((await fetch(`${base}/staff/yo`, { headers: { Cookie: cookie } })).status, 401);
   });
 
-  test('HTTP: el admin administra recompensas', async () => {
+  test('HTTP: el admin consulta las recompensas pero no las edita, y ve de dónde vienen las reglas', async () => {
     await usuarios.crearUsuario({ usuario: 'admin.test', nombre: 'Admin', password: 'clave-segura-2', rol: 'admin' });
     const login = await post('/staff/login', { usuario: 'admin.test', password: 'clave-segura-2' });
     const cookie = login.headers.get('set-cookie').split(';')[0];
@@ -471,18 +477,23 @@ describe('integración con PostgreSQL', { skip: URL_TEST ? false : 'define DATAB
         body: metodo === 'GET' ? undefined : JSON.stringify(cuerpo ?? {}),
       });
 
-    const creada = await pedir('POST', '', { nombre: 'Alfajor', puntos: 20, descripcion: 'De maicena' });
-    assert.equal(creada.status, 201);
-    const { id } = await creada.json();
-    const editada = await pedir('PATCH', `/${id}`, { nombre: 'Alfajor', puntos: 22 });
-    assert.equal(editada.status, 200);
-    assert.equal((await editada.json()).puntos, 22);
-    assert.equal((await pedir('DELETE', `/${id}`)).status, 204);
-    assert.equal((await pedir('POST', `/${id}/restaurar`)).status, 200);
-    assert.equal((await pedir('PATCH', '/999999', { nombre: 'X', puntos: 1 })).status, 404);
-
     const lista = await (await pedir('GET', '')).json();
-    assert.ok(lista.some((r) => r.id === id && r.activa && r.puntos === 22 && r.descripcion === null));
+    assert.ok(lista.some((r) => r.codigo === undefined && r.activa && r.puntos > 0));
+    const existente = lista[0].id;
+    for (const [metodo, ruta, cuerpo] of [
+      ['POST', '', { nombre: 'Alfajor', puntos: 20 }],
+      ['PATCH', `/${existente}`, { nombre: 'Alfajor', puntos: 22 }],
+      ['DELETE', `/${existente}`],
+      ['POST', `/${existente}/restaurar`],
+    ]) {
+      const r = await pedir(metodo, ruta, cuerpo);
+      assert.equal(r.status, 409, `${metodo} ${ruta}`);
+      assert.match((await r.json()).error, /plataforma de Fadwa/);
+    }
+
+    const programa = await (await fetch(`${base}/staff/programa`, { headers: { Cookie: cookie } })).json();
+    assert.equal(programa.fuente, 'iniciales');
+    assert.equal((await fetch(`${base}/staff/programa`)).status, 401);
   });
 
   test('HTTP: promoción, ficha con descuento y compra que lo aplica', async () => {

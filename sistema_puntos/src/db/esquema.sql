@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS clientes (
   telefono              TEXT,
   fecha_nacimiento      DATE,
   pin_hash              TEXT NOT NULL,
-  nivel                 TEXT NOT NULL DEFAULT 'bronce' CHECK (nivel IN ('bronce', 'plata', 'oro')),
+  nivel                 TEXT NOT NULL DEFAULT 'bronce', -- clave de un nivel definido en la plataforma
   nivel_desde           TIMESTAMPTZ NOT NULL DEFAULT now(), -- base de la revisión anual
   saldo_puntos          INTEGER NOT NULL DEFAULT 0 CHECK (saldo_puntos >= 0),
   ultima_actividad      TIMESTAMPTZ,                        -- última compra, canje o cupón usado
@@ -86,7 +86,7 @@ CREATE INDEX IF NOT EXISTS movimientos_cliente_fecha ON movimientos_puntos (clie
 CREATE TABLE IF NOT EXISTS cupones (
   id          SERIAL PRIMARY KEY,
   cliente_id  INTEGER NOT NULL REFERENCES clientes (id),
-  tipo        TEXT NOT NULL CHECK (tipo IN ('upgrade_mensual', 'bebida_mensual', 'bebida_cumpleanos')),
+  tipo        TEXT NOT NULL, -- clave de un cupón definido en la plataforma
   periodo     TEXT NOT NULL,
   usado_en    TIMESTAMPTZ,
   usuario_id  INTEGER REFERENCES usuarios (id),
@@ -124,3 +124,20 @@ CREATE TABLE IF NOT EXISTS codigos_descuento (
   creado_en   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS codigos_descuento_cliente ON codigos_descuento (cliente_id);
+
+-- Los niveles y los tipos de cupón los define la plataforma: ya no se fijan en la base.
+ALTER TABLE clientes DROP CONSTRAINT IF EXISTS clientes_nivel_check;
+ALTER TABLE cupones DROP CONSTRAINT IF EXISTS cupones_tipo_check;
+
+-- Versión de las reglas con que se calculó cada compra (auditoría de qué regla se aplicó).
+ALTER TABLE compras ADD COLUMN IF NOT EXISTS regla_version INTEGER;
+ALTER TABLE compras ADD COLUMN IF NOT EXISTS regla_huella TEXT;
+
+-- Última definición recibida de la plataforma: permite atender si la plataforma no responde.
+CREATE TABLE IF NOT EXISTS programa_reglas (
+  id          SMALLINT PRIMARY KEY CHECK (id = 1),
+  version     INTEGER NOT NULL,
+  huella      TEXT NOT NULL,
+  reglas      JSONB NOT NULL,
+  obtenido_en TIMESTAMPTZ NOT NULL
+);

@@ -10,18 +10,22 @@ import {
 
 // ---------------------------------------------------------------- Fechas (siempre en hora de Chile)
 
-const formateadorPartes = new Intl.DateTimeFormat('en-US', {
-  timeZone: ZONA_HORARIA,
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  weekday: 'short',
-});
+// La zona horaria la define la plataforma y puede cambiar: el formateador se arma por zona.
+const formateadoresPorZona = new Map();
+function formateadorPartes() {
+  if (!formateadoresPorZona.has(ZONA_HORARIA)) {
+    formateadoresPorZona.set(
+      ZONA_HORARIA,
+      new Intl.DateTimeFormat('en-US', { timeZone: ZONA_HORARIA, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }),
+    );
+  }
+  return formateadoresPorZona.get(ZONA_HORARIA);
+}
 const DIAS_SEMANA = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
 export function partesFecha(fecha = new Date()) {
   const p = Object.fromEntries(
-    formateadorPartes.formatToParts(new Date(fecha)).map(({ type, value }) => [type, value]),
+    formateadorPartes().formatToParts(new Date(fecha)).map(({ type, value }) => [type, value]),
   );
   return {
     anio: Number(p.year),

@@ -4,6 +4,8 @@ import { pool } from './db/pool.js';
 import { cabecerasSeguridad, exigirJson, manejarErrores } from './http/middleware.js';
 import { rutasCliente } from './http/rutas-cliente.js';
 import { rutasStaff } from './http/rutas-staff.js';
+import { moduloNavegador } from './reglas/navegador.js';
+import { versionActual } from './services/programa.js';
 
 const raiz = path.join(import.meta.dirname, '..');
 
@@ -30,7 +32,14 @@ export function crearApp() {
   app.use('/api/staff', rutasStaff);
   app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 
-  // Módulos compartidos con el navegador (reglas, cálculos, RUT, formato).
+  // Reglas vigentes para el navegador: se generan con las que definió la plataforma (no es el archivo estático).
+  app.get('/shared/reglas.js', (req, res) => {
+    const etag = `"${versionActual().huella}"`;
+    if (req.headers['if-none-match'] === etag) return res.status(304).end();
+    res.set({ 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache', ETag: etag }).send(moduloNavegador());
+  });
+
+  // Módulos compartidos con el navegador (cálculos, RUT, formato).
   app.use('/shared', express.static(path.join(raiz, 'src', 'shared')));
   app.use(express.static(path.join(raiz, 'public'), { extensions: ['html'] }));
 

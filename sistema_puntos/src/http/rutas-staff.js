@@ -6,6 +6,7 @@ import { registrarCompra } from '../services/compras.js';
 import { ajustarPuntos, canjearRecompensa, usarCupon } from '../services/canjes.js';
 import { obtenerEstadisticas } from '../services/estadisticas.js';
 import { enviarPromocion } from '../services/promociones.js';
+import { estadoPrograma } from '../services/programa.js';
 import {
   crearRecompensa,
   editarRecompensa,
@@ -42,6 +43,9 @@ rutasStaff.post('/logout', async (req, res) => {
 });
 
 rutasStaff.get('/yo', requiereStaff(), (req, res) => res.json(req.usuario));
+
+/** De dónde vienen las reglas que se están aplicando (plataforma, copia guardada o iniciales) y su versión. */
+rutasStaff.get('/programa', requiereStaff(), (req, res) => res.json(estadoPrograma()));
 
 // ---------------------------------------------------------------- Atención de clientes
 
